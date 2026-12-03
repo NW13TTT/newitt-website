@@ -231,3 +231,4 @@
 .cinema-player-slot iframe {width:100%;aspect-ratio:16 / 9;border:0;display:block;margin-bottom:.6rem;}
 @media (max-width:690px) {.cinema-feature {grid-template-columns:1fr;} }
 @media (prefers-reduced-motion:reduce) {.cinema-card {transition:none;transform:none;} }
+.cinema a.flight-showcase-map {color:#081425;}
