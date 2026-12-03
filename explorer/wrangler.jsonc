@@ -6,7 +6,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "rules": [
-    { "type": "Text", "globs": ["**/*.html", "**/*.css", "public/*.js"], "fallthrough": true },
+    { "type": "Text", "globs": ["**/*.html", "**/*.css", "**/public/*.js"], "fallthrough": true },
     { "type": "Data", "globs": ["**/*.webp"], "fallthrough": true }
   ],
   "d1_databases": [

@@ -8,3 +8,12 @@
 @media(max-height:500px) and (orientation:landscape){.hero{min-height:0}.hero-copy{padding-block:2rem}}
 @media(prefers-reduced-motion:no-preference){.button,.select-list button{transition:filter .18s ease,background-color .18s ease}.hero-copy{animation:intro .65s ease both}@keyframes intro{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
 .player-trigger{margin:0 .75rem .65rem 0}.flight-player{display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0;border-radius:6px;margin:.7rem 0;background:#080b12}
+
+.flight-filter {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-block:.7rem;}
+.flight-filter select {min-height:44px;flex:1;border:1px solid #547390;border-radius:.55rem;background:#172a41;color:#f1f8ff;padding:.4rem .6rem;font:inherit;}
+#flight-list button {display:flex;align-items:center;justify-content:space-between;gap:.35rem .75rem;flex-wrap:wrap;min-height:44px;text-align:left;}
+#flight-list time,.flight-date {color:#bdd9ed;font-size:.88rem;}
+.sky-pin.cinema-pin {display:grid;place-items:center;background:#092239;color:#d7f4ff;border:2px solid #81d8f7;border-radius:50%;font-weight:800;box-shadow:0 2px 12px #040b17c4;}
+.sky-pin.cinema-pin.is-selected {background:#bde8ff;color:#052036;}
+#flight-list button[aria-pressed="true"] time {color:inherit;}
+.flight-filter select {appearance:auto;}

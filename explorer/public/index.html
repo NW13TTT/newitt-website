@@ -28,14 +28,17 @@
 <section class="section wrap" id="flights" aria-labelledby="flights-title">
   <p class="eyebrow">The flight archive</p>
   <h2 id="flights-title">Where we’ve <em>flown.</em></h2>
-  <p class="lead">Explore the map or choose a location from the flight list. Markers show the general area where we filmed.</p>
+  <p class="lead">Explore the map or choose a location from the flight list. Markers use rounded DJI locations and show the general filming area.</p>
   <div class="explore-grid">
     <div class="map-shell">
       <div id="flight-map" class="map" role="region" aria-label="Map of completed flights"></div>
       <div class="map-tools"><button type="button" id="flight-reset">Show all flights</button><a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a></div>
     </div>
     <div class="archive">
-      <h3>Flight locations</h3>
+      <h3>Flight history</h3>
+      <label class="flight-filter">Collection
+        <select id="flight-collection"><option value="">All recording years</option></select>
+      </label>
       <p id="flight-status" role="status">Loading flights…</p>
       <div id="flight-list" class="select-list"></div>
       <article id="flight-card" class="documentary" hidden aria-labelledby="flight-title" tabindex="-1"></article>

@@ -205,3 +205,29 @@
         transform: scale(1.045);
     }
 }
+
+.cinema #flight-showcase-title {max-width: 18ch; font-size: clamp(2rem, 5.2vw, 4.7rem); line-height: .98; margin: .45rem 0 1.4rem;}
+.cinema #flight-showcase-title span {color: #a6dfff;}
+.cinema-feature, .cinema-card, .cinema-scores {background: #101e31; border: 1px solid #314a63; border-radius: 18px; overflow: hidden;}
+.cinema-feature {display:grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items:center;}
+.cinema-feature-copy,.cinema-card-copy,.cinema-scores {padding: clamp(1rem,2.6vw,2rem);}
+.cinema img {width:100%; height:auto; display:block; aspect-ratio:16 / 9; object-fit:cover;}
+.cinema-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:1.15rem; margin:2rem 0;}
+.cinema-card {display:flex;flex-direction:column;transition:transform .2s,border-color .2s;}
+.cinema-card:is(:hover,:focus-within) {transform:translateY(-3px);border-color:#87d8ff;}
+.cinema-card-copy {display:flex; flex-direction:column; flex:1;}
+.cinema h3 {margin:0 0 .45rem; color:#fff; line-height:1.17;}
+.cinema p {color:#cfdaea; margin:.45rem 0 .8rem;}
+.cinema .cinema-meta,.cinema .cinema-track {font-size:.84rem;color:#b9d2e7;}
+.cinema a {color:#bde8ff;}
+.cinema-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin-top:auto;}
+.cinema-actions a {display:inline-flex;min-height:44px;align-items:center;}
+.cinema .cinema-watch {background:#bde8ff;color:#071421;border-radius:8px;padding:.4rem 1rem;font-weight:700;text-decoration:none;}
+.cinema a:focus-visible,.cinema button:focus-visible {outline:3px solid #fff;outline-offset:3px;}
+.cinema-dialog {border:1px solid #52718e;border-radius:14px;background:#101e31;color:#fff;width:min(94vw,960px);max-height:92dvh;padding:1rem;}
+.cinema-dialog::backdrop {background:rgba(1,7,15,.88);}
+.cinema-dialog > div:first-child {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.7rem;}
+.cinema-dialog button {min-height:44px;white-space:nowrap;}
+.cinema-player-slot iframe {width:100%;aspect-ratio:16 / 9;border:0;display:block;margin-bottom:.6rem;}
+@media (max-width:690px) {.cinema-feature {grid-template-columns:1fr;} }
+@media (prefers-reduced-motion:reduce) {.cinema-card {transition:none;transform:none;} }

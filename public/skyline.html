@@ -564,6 +564,7 @@
     <link rel="stylesheet" href="editorial.css?v=3">
     <script src="editorial.js" defer></script>
     <link rel="stylesheet" href="/skyline-explorer/flight-showcase.css">
+    <script defer src="/skyline-explorer/collection-player.js"></script>
 </head>
 
 
@@ -665,63 +666,99 @@
      ABOUT SKYLINE
 ===================================================== -->
 
-<section class="flight-showcase" id="explore-flights" aria-labelledby="flight-showcase-title">
+<section class="flight-showcase cinema" id="explore-flights" aria-labelledby="flight-showcase-title">
     <div class="flight-showcase-inner">
-        <header class="flight-showcase-header">
-            <div>
-                <p class="flight-showcase-eyebrow">NEWITT Skyline Explorer</p>
-                <h2 id="flight-showcase-title">Explore our <em>flights.</em></h2>
-            </div>
-            <p>From the fields of Herefordshire to the rooftops of Gloucester. Pick a location to open its film, aerial imagery and place on the map.</p>
-        </header>
-        <ul class="flight-showcase-grid">
-            <li>
-                <a class="flight-showcase-card" href="/skyline-explorer/flights?flight=green-acres#flights" aria-labelledby="showcase-green-acres">
-                    <img src="/skyline-explorer/media/green-acres.webp" width="560" height="316" alt="" loading="lazy" decoding="async">
-                    <span class="flight-showcase-caption">
-                        <span class="flight-showcase-location">Lea, Herefordshire</span>
-                        <span class="flight-showcase-name" id="showcase-green-acres">Green Acres Glamping</span>
-                    </span>
-                    <span class="flight-showcase-arrow" aria-hidden="true">↗</span>
-                </a>
-            </li>
-            <li>
-                <a class="flight-showcase-card" href="/skyline-explorer/flights?flight=brockworth#flights" aria-labelledby="showcase-brockworth">
-                    <img src="/skyline-explorer/media/brockworth.webp" width="560" height="316" alt="" loading="lazy" decoding="async">
-                    <span class="flight-showcase-caption">
-                        <span class="flight-showcase-location">Brockworth, Gloucestershire</span>
-                        <span class="flight-showcase-name" id="showcase-brockworth">Brockworth &amp; Coopers Edge</span>
-                    </span>
-                    <span class="flight-showcase-arrow" aria-hidden="true">↗</span>
-                </a>
-            </li>
-            <li>
-                <a class="flight-showcase-card" href="/skyline-explorer/flights?flight=gloucester-prison#flights" aria-labelledby="showcase-gloucester">
-                    <img src="/media/photography/gloucester-01-960.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-                    <span class="flight-showcase-caption">
-                        <span class="flight-showcase-location">Gloucester, Gloucestershire</span>
-                        <span class="flight-showcase-name" id="showcase-gloucester">Gloucester Prison</span>
-                    </span>
-                    <span class="flight-showcase-arrow" aria-hidden="true">↗</span>
-                </a>
-            </li>
-            <li>
-                <a class="flight-showcase-card" href="/skyline-explorer/flights?flight=ancient-ram-inn#flights" aria-labelledby="showcase-ram-inn">
-                    <img src="/skyline-explorer/media/ancient-ram-inn.webp" width="560" height="316" alt="" loading="lazy" decoding="async">
-                    <span class="flight-showcase-caption">
-                        <span class="flight-showcase-location">Wotton-under-Edge, Gloucestershire</span>
-                        <span class="flight-showcase-name" id="showcase-ram-inn">Ancient Ram Inn</span>
-                    </span>
-                    <span class="flight-showcase-arrow" aria-hidden="true">↗</span>
-                </a>
-            </li>
-        </ul>
-        <div class="flight-showcase-actions">
-            <a class="flight-showcase-map" href="/skyline-explorer/flights">Explore the Full Flight Map <span aria-hidden="true">↗</span></a>
-            <a class="flight-showcase-next" href="/skyline-explorer/next">Where Shall We Fly Next? <span aria-hidden="true">↗</span></a>
+      <p class="flight-showcase-eyebrow">NEWITT Skyline Media</p>
+      <h2 id="flight-showcase-title">FROM ABOVE <span>— THE 2026 CINEMATIC COLLECTION</span></h2>
+      <article class="cinema-feature">
+        <img src="/skyline-explorer/media/2026/highlights.webp" alt="" loading="lazy" decoding="async" width="768" height="432">
+        <div class="cinema-feature-copy">
+          <h3>2026 From Above | Cinematic Highlights</h3>
+          <p>Four flights in one cinematic cut, from the fields around Brockworth to the rooftops of Wotton-under-Edge and the countryside at Lea.</p><p class="cinema-meta">UHD · mixed native 4K and 1080p footage</p>
+          <div class="cinema-actions"><a class="cinema-watch" href="https://www.youtube.com/watch?v=mNwFt0rr6Vs" data-film="2026 From Above | Cinematic Highlights">Watch Film</a><a href="https://www.youtube.com/playlist?list=PLSl8FJo7vfQE">Full YouTube playlist</a></div>
         </div>
+      </article>
+      <div class="flight-showcase-actions">
+        <a class="flight-showcase-map" href="/skyline-explorer/flights">Explore the Full Flight Map</a>
+        <a class="flight-showcase-next" href="/skyline-explorer/next">Where Shall We Fly Next?</a>
+      </div>
+      <div class="cinema-grid">
+        <article class="cinema-card">
+          <a href="/skyline-explorer/flights?flight=brockworth-winter#flights" aria-label="Explore Brockworth &amp; Coopers Edge on 22 February 2026"><img src="/skyline-explorer/media/2026/brockworth-winter.webp" alt="" loading="lazy" decoding="async" width="768" height="432"></a>
+          <div class="cinema-card-copy">
+            <p class="cinema-meta"><time datetime="2026-02-22">22 February 2026</time> · Native 4K</p>
+            <h3>Brockworth &amp; Coopers Edge</h3><p>A winter session with a rolling aerial reveal of Coopers Edge and the hills beyond.</p>
+            <p class="cinema-track"><a href="https://soundcloud.com/ian-newitt/neon-aetherway">Neon Aetherway · NEWITT MEDIA</a></p>
+            <div class="cinema-actions"><a class="cinema-watch" href="https://www.youtube.com/watch?v=azgrkPZ-Kcs" data-film="Brockworth &amp; Coopers Edge">Watch Film</a><a href="/skyline-explorer/flights?flight=brockworth-winter#flights">On the map</a></div>
+          </div>
+        </article>
+<article class="cinema-card">
+          <a href="/skyline-explorer/flights?flight=ross-on-wye#flights" aria-label="Explore Ross-on-Wye on 28 June 2026"><img src="/skyline-explorer/media/2026/ross-on-wye.webp" alt="" loading="lazy" decoding="async" width="768" height="432"></a>
+          <div class="cinema-card-copy">
+            <p class="cinema-meta"><time datetime="2026-06-28">28 June 2026</time> · Native 4K</p>
+            <h3>Ross-on-Wye</h3><p>Follow the River Wye past the town, St Mary’s spire and the wooded hills.</p>
+            <p class="cinema-track"><a href="https://soundcloud.com/ian-newitt/aethermeadow">Aethermeadow Extended · NEWITT MEDIA</a></p>
+            <div class="cinema-actions"><a class="cinema-watch" href="https://www.youtube.com/watch?v=LPISW2MXgX4" data-film="Ross-on-Wye">Watch Film</a><a href="/skyline-explorer/flights?flight=ross-on-wye#flights">On the map</a></div>
+          </div>
+        </article>
+<article class="cinema-card">
+          <a href="/skyline-explorer/flights?flight=highnam-playing-field#flights" aria-label="Explore Highnam Playing Field on 1 July 2026"><img src="/skyline-explorer/media/2026/highnam-playing-field.webp" alt="" loading="lazy" decoding="async" width="768" height="432"></a>
+          <div class="cinema-card-copy">
+            <p class="cinema-meta"><time datetime="2026-07-01">1 July 2026</time> · UHD · upscaled from DJI 1080p</p>
+            <h3>Highnam Playing Field</h3><p>An FPV flight skims the playing field beside Lassington Wood before opening onto the countryside.</p>
+            <p class="cinema-track"><a href="https://soundcloud.com/ian-newitt/neon-aetherway">Neon Aetherway · NEWITT MEDIA</a></p>
+            <div class="cinema-actions"><a class="cinema-watch" href="https://www.youtube.com/watch?v=X6GQjP4W9e4" data-film="Highnam Playing Field">Watch Film</a><a href="/skyline-explorer/flights?flight=highnam-playing-field#flights">On the map</a></div>
+          </div>
+        </article>
+<article class="cinema-card">
+          <a href="/skyline-explorer/flights?flight=brockworth#flights" aria-label="Explore Brockworth &amp; Coopers Edge on 19 July 2026"><img src="/skyline-explorer/media/2026/brockworth.webp" alt="" loading="lazy" decoding="async" width="768" height="432"></a>
+          <div class="cinema-card-copy">
+            <p class="cinema-meta"><time datetime="2026-07-19">19 July 2026</time> · Native 4K</p>
+            <h3>Brockworth &amp; Coopers Edge</h3><p>An evening flight from the Cotswold escarpment to low passes along the edge of the neighbourhood.</p>
+            <p class="cinema-track"><a href="https://soundcloud.com/ian-newitt/neon-aetherway">Neon Aetherway · NEWITT MEDIA</a></p>
+            <div class="cinema-actions"><a class="cinema-watch" href="https://www.youtube.com/watch?v=3Bk-HNnxr_M" data-film="Brockworth &amp; Coopers Edge">Watch Film</a><a href="/skyline-explorer/flights?flight=brockworth#flights">On the map</a></div>
+          </div>
+        </article>
+<article class="cinema-card">
+          <a href="/skyline-explorer/flights?flight=gloucester-prison#flights" aria-label="Explore Gloucester Prison on 14 August 2026"><img src="/skyline-explorer/media/2026/gloucester-prison.webp" alt="" loading="lazy" decoding="async" width="768" height="432"></a>
+          <div class="cinema-card-copy">
+            <p class="cinema-meta"><time datetime="2026-08-14">14 August 2026</time> · Native 4K</p>
+            <h3>Gloucester Prison</h3><p>A descending aerial study of the former prison’s courtyards and rooflines.</p>
+            <p class="cinema-track"><a href="https://soundcloud.com/ian-newitt/neon-aetherway">Neon Aetherway · NEWITT MEDIA</a></p>
+            <div class="cinema-actions"><a class="cinema-watch" href="https://www.youtube.com/watch?v=wNcZzL-EnBo" data-film="Gloucester Prison">Watch Film</a><a href="/skyline-explorer/flights?flight=gloucester-prison#flights">On the map</a></div>
+          </div>
+        </article>
+<article class="cinema-card">
+          <a href="/skyline-explorer/flights?flight=ancient-ram-inn#flights" aria-label="Explore Ancient Ram Inn on 16 September 2026"><img src="/skyline-explorer/media/2026/ancient-ram-inn.webp" alt="" loading="lazy" decoding="async" width="768" height="432"></a>
+          <div class="cinema-card-copy">
+            <p class="cinema-meta"><time datetime="2026-09-16">16 September 2026</time> · Native 4K</p>
+            <h3>Ancient Ram Inn</h3><p>Aerial views of Wotton-under-Edge descend to reveal the inn and courtyard.</p>
+            <p class="cinema-track"><a href="https://soundcloud.com/ian-newitt/aethermeadow">Aethermeadow Extended · NEWITT MEDIA</a></p>
+            <div class="cinema-actions"><a class="cinema-watch" href="https://www.youtube.com/watch?v=9I_kDHzyIuk" data-film="Ancient Ram Inn">Watch Film</a><a href="/skyline-explorer/flights?flight=ancient-ram-inn#flights">On the map</a></div>
+          </div>
+        </article>
+<article class="cinema-card">
+          <a href="/skyline-explorer/flights?flight=green-acres#flights" aria-label="Explore Green Acres, Lea on 1 November 2026"><img src="/skyline-explorer/media/2026/green-acres.webp" alt="" loading="lazy" decoding="async" width="768" height="432"></a>
+          <div class="cinema-card-copy">
+            <p class="cinema-meta"><time datetime="2026-11-01">1 November 2026</time> · UHD · upscaled from DJI 1080p</p>
+            <h3>Green Acres, Lea</h3><p>A November FPV flight crosses the glamping site, fields and treetops around Lea.</p>
+            <p class="cinema-track"><a href="https://soundcloud.com/ian-newitt/aethermeadow">Aethermeadow Extended · NEWITT MEDIA</a></p>
+            <div class="cinema-actions"><a class="cinema-watch" href="https://www.youtube.com/watch?v=mKu2lSHgamo" data-film="Green Acres, Lea">Watch Film</a><a href="/skyline-explorer/flights?flight=green-acres#flights">On the map</a></div>
+          </div>
+        </article>
+      </div>
+      <section class="cinema-scores" aria-labelledby="cinema-scores-title">
+        <h3 id="cinema-scores-title">Original soundtracks</h3>
+        <div class="cinema-actions"><a href="https://soundcloud.com/ian-newitt/neon-aetherway">Neon Aetherway · NEWITT MEDIA</a><a href="https://soundcloud.com/ian-newitt/aethermeadow">Aethermeadow Extended · NEWITT MEDIA</a>
+        <a href="https://soundcloud.com/ian-newitt/sets/beyond-the-skyline">Beyond The Skyline on SoundCloud</a></div>
+      </section>
+      <dialog class="cinema-dialog" aria-labelledby="cinema-player-title">
+        <div><h3 id="cinema-player-title"></h3><form method="dialog"><button>Close player</button></form></div>
+        <div class="cinema-player-slot"></div><a class="cinema-youtube" href="#">Watch on YouTube</a>
+      </dialog>
     </div>
-</section>
+  </section>
+<!-- end cinematic flights -->
 <section class="about">
 
     <div class="container">

@@ -1,3 +1,5 @@
+import { cinematicFlights } from './collection.mjs';
+
 const encoder = new TextEncoder();
 const prefix = '/skyline-explorer';
 const privacyHeaders = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' };
@@ -130,7 +132,9 @@ export function createHandler(serve, fallback) {
         if (path === '/admin' || path === '/api/admin') return await admin(request, env, path, serve);
         if (path === '/api/explore' && request.method === 'GET') {
           const [flights, destinations] = await env.DB.batch([env.DB.prepare('SELECT id,name,region,description,latitude,longitude,photo,film,youtube,soundtrack FROM flights ORDER BY name'), env.DB.prepare(publicDestinations)]);
-          return json({ flights: flights.results, destinations: destinations.results });
+          const curatedIds = new Set(cinematicFlights.map(flight => flight.id));
+          const communityFlights = flights.results.filter(flight => !curatedIds.has(flight.id));
+          return json({ flights: [...cinematicFlights, ...communityFlights], destinations: destinations.results });
         }
         if (path === '/api/suggest' && request.method === 'POST') {
           if (!(await allow(env, request, 'suggest', 5, 3600))) return fail('Please wait before sending another suggestion.', 429);

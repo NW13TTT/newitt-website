@@ -4,13 +4,32 @@ import admin from './public/admin.html';
 import styles from './public/explorer.css';
 import showcaseStyles from './public/flight-showcase.css';
 import explorer from './public/explorer.js';
+import collectionPlayer from './public/collection-player.js';
 import moderation from './public/admin.js';
 import skylineLinks from './public/skyline-links.html';
 import greenAcres from './public/media/green-acres.webp';
 import brockworth from './public/media/brockworth.webp';
 import ancientRamInn from './public/media/ancient-ram-inn.webp';
 
+import thumb0 from './public/media/2026/highlights.webp';
+import thumb1 from './public/media/2026/brockworth-winter.webp';
+import thumb2 from './public/media/2026/ross-on-wye.webp';
+import thumb3 from './public/media/2026/highnam-playing-field.webp';
+import thumb4 from './public/media/2026/brockworth.webp';
+import thumb5 from './public/media/2026/gloucester-prison.webp';
+import thumb6 from './public/media/2026/ancient-ram-inn.webp';
+import thumb7 from './public/media/2026/green-acres.webp';
+
 const files = new Map([
+  ['collection-player.js', [collectionPlayer, 'text/javascript; charset=utf-8']],
+  ['media/2026/highlights.webp', [thumb0, 'image/webp']],
+  ['media/2026/brockworth-winter.webp', [thumb1, 'image/webp']],
+  ['media/2026/ross-on-wye.webp', [thumb2, 'image/webp']],
+  ['media/2026/highnam-playing-field.webp', [thumb3, 'image/webp']],
+  ['media/2026/brockworth.webp', [thumb4, 'image/webp']],
+  ['media/2026/gloucester-prison.webp', [thumb5, 'image/webp']],
+  ['media/2026/ancient-ram-inn.webp', [thumb6, 'image/webp']],
+  ['media/2026/green-acres.webp', [thumb7, 'image/webp']],
   ['index.html', [page, 'text/html; charset=utf-8']],
   ['admin.html', [admin, 'text/html; charset=utf-8']],
   ['explorer.css', [styles, 'text/css; charset=utf-8']],
@@ -52,9 +71,9 @@ async function approvedSite(request) {
   result.headers.delete('etag');
   return new HTMLRewriter()
     .on('head', {
-      element(head) { head.append('<link rel="stylesheet" href="/skyline-explorer/flight-showcase.css">', { html: true }); }
+      element(head) { head.append('<script defer src="/skyline-explorer/collection-player.js"></script>', { html: true }); }
     })
-    .on('section[aria-label="Skyline Explorer"]', {
+    .on('#explore-flights, section[aria-label="Skyline Explorer"]', {
       element(section) { section.replace(skylineLinks.trimEnd(), { html: true }); }
     })
     .transform(result);

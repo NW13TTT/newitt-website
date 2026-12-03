@@ -15,11 +15,16 @@ async function api(path, data) {
   return result;
 }
 
-function setupMap(name, items, select) {
+const formatDate = (date) => new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long', timeZone: 'UTC'
+}).format(new Date(date));
+const placeKey = (item) => item.location || item.id;
+
+function setupMap(name, select) {
   if (!window.L) {
     get(name + '-map').textContent = 'Map unavailable. Use the location list below.';
     get(name + '-reset').disabled = true;
-    return () => {};
+    return { update() {}, highlight() {} };
   }
   const map = L.map(name + '-map', { scrollWheelZoom: false, zoomAnimation: false, fadeAnimation: false })
     .setView(name === 'flight' ? [51.86, -2.37] : [54.8, -3.4], name === 'flight' ? 10 : 5);
@@ -27,71 +32,143 @@ function setupMap(name, items, select) {
     maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
   }).addTo(map);
   const markers = new Map();
-  for (const [index, item] of items.entries()) {
-    if (item.latitude === null || item.longitude === null) continue;
-    const marker = L.marker([item.latitude, item.longitude], {
-      icon: L.divIcon({ className: 'sky-pin', html: String(index + 1), iconSize: [32, 32] }),
-      title: item.name, alt: item.name, riseOnHover: true
-    }).addTo(map);
-    marker.getElement().setAttribute('aria-label', item.name);
-    marker.on('click', () => select(item, marker.getElement()));
-    markers.set(item.id, marker);
-  }
+  const layer = L.layerGroup().addTo(map);
   const reset = () => {
     const coordinates = [...markers.values()].map(marker => marker.getLatLng());
     if (coordinates.length) map.fitBounds(coordinates, { padding: [38, 38], maxZoom: 11, animate: false });
   };
   get(name + '-reset').addEventListener('click', reset);
-  reset();
-  return (item) => {
-    for (const [id, marker] of markers) marker.getElement().classList.toggle('is-selected', id === item?.id);
-    const marker = markers.get(item?.id);
-    if (marker && !map.getBounds().contains(marker.getLatLng())) map.panTo(marker.getLatLng(), { animate: false });
-  };
+
+  function update(items, chooseLocation) {
+    layer.clearLayers();
+    markers.clear();
+    const groups = new Map();
+    for (const item of items) {
+      if (!Number.isFinite(item.latitude) || !Number.isFinite(item.longitude)) continue;
+      const key = placeKey(item);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    }
+    for (const [key, group] of groups) {
+      const [item] = group;
+      const multiple = group.length > 1;
+      const label = item.name + (multiple ? ', ' + group.length + ' flights' : '');
+      const marker = L.marker([item.latitude, item.longitude], {
+        icon: L.divIcon({
+          className: 'sky-pin' + (name === 'flight' ? ' cinema-pin' : ''),
+          html: multiple ? String(group.length) : name === 'flight' ? '▶' : String(markers.size + 1),
+          iconSize: [42, 42], iconAnchor: [21, 21]
+        }),
+        title: label, alt: label, riseOnHover: true
+      }).addTo(layer);
+      marker.getElement().setAttribute('aria-label', label);
+      marker.on('click', () => multiple ? chooseLocation(group, marker.getElement()) : select(item, marker.getElement()));
+      markers.set(key, marker);
+    }
+    reset();
+  }
+
+  function highlight(item) {
+    const key = item && placeKey(item);
+    for (const [id, marker] of markers) marker.getElement().classList.toggle('is-selected', id === key);
+    const marker = markers.get(key);
+    if (!marker) return;
+    if (name === 'flight') {
+      const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      map.setView(marker.getLatLng(), 14, { animate });
+    } else if (!map.getBounds().contains(marker.getLatLng())) {
+      map.panTo(marker.getLatLng(), { animate: false });
+    }
+  }
+
+  return { update, highlight };
 }
 
 function setupArchive(name, items, details, initialId) {
   const list = get(name + '-list');
   const card = get(name + '-card');
   const buttons = new Map();
+  const filter = name === 'flight' ? get('flight-collection') : null;
   let opener;
   let selected;
-  function close() {
+
+  function close(restoreFocus = true) {
     card.hidden = true;
     card.replaceChildren();
     selected = null;
-    highlight(null);
+    map.highlight(null);
     for (const button of buttons.values()) button.setAttribute('aria-pressed', 'false');
-    opener?.focus();
+    if (restoreFocus && opener?.isConnected) opener.focus();
   }
-  function select(item, control) {
+
+  function show(item, control, parts) {
     opener = control || buttons.get(item.id);
     selected = item;
-    highlight(item);
+    map.highlight(item);
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === item.id));
     const closeButton = element('button', 'Close', { type: 'button', class: 'close', 'aria-label': 'Close ' + item.name });
-    closeButton.addEventListener('click', close);
-    card.replaceChildren(closeButton, ...details(item, select));
+    closeButton.addEventListener('click', () => close());
+    card.replaceChildren(closeButton, ...parts);
     card.hidden = false;
     card.focus();
   }
-  const highlight = setupMap(name, items, select);
-  items.forEach((item, index) => {
-    const button = element('button', (index + 1) + ' · ' + item.name, {
-      type: 'button', 'aria-pressed': 'false', 'aria-controls': card.id
-    });
-    button.addEventListener('click', () => select(item, button));
-    buttons.set(item.id, button);
-    list.append(button);
-  });
+
+  function select(item, control) {
+    if (filter?.value && filter.value !== item.date?.slice(0, 4)) {
+      filter.value = '';
+      refresh();
+    }
+    show(item, control, details(item, select));
+  }
+
+  function chooseLocation(group, control) {
+    const [item] = group;
+    const dates = element('div', '', { class: 'select-list' });
+    for (const flight of group) {
+      const button = element('button', formatDate(flight.date), { type: 'button' });
+      button.addEventListener('click', () => select(flight, control));
+      dates.append(button);
+    }
+    show(item, control, [
+      element('p', 'Flight history', { class: 'eyebrow' }),
+      element('h3', item.name, { id: 'flight-title' }),
+      element('p', 'Choose a recording date.'), dates
+    ]);
+    for (const button of buttons.values()) button.setAttribute('aria-pressed', 'false');
+  }
+
+  const map = setupMap(name, select);
+  function refresh() {
+    const visible = filter?.value ? items.filter(item => item.date?.startsWith(filter.value + '-')) : items;
+    close(false);
+    buttons.clear();
+    list.replaceChildren();
+    for (const item of visible) {
+      const button = element('button', '', { type: 'button', 'aria-pressed': 'false', 'aria-controls': card.id });
+      button.append(element('span', item.name));
+      if (item.date) button.append(element('time', formatDate(item.date), { datetime: item.date }));
+      button.addEventListener('click', () => select(item, button));
+      list.append(button);
+      buttons.set(item.id, button);
+    }
+    map.update(visible, chooseLocation);
+    get(name + '-status').textContent = name === 'flight'
+      ? (visible.length ? `${visible.length} films · ${new Set(visible.map(placeKey)).size} locations` : 'No flights are available.')
+      : (visible.length ? '' : 'There are no approved destinations yet. Suggest the first one below.');
+  }
+  if (filter) {
+    const years = [...new Set(items.filter(item => item.date).map(item => item.date.slice(0, 4)))].sort();
+    for (const year of years) filter.append(element('option', year + ' flight collection', { value: year }));
+    filter.value = years.includes('2026') ? '2026' : years.at(-1) || '';
+    filter.addEventListener('change', refresh);
+  }
+  refresh();
   card.addEventListener('keydown', event => {
     if (event.key === 'Escape' && selected) {
       event.preventDefault();
       close();
     }
   });
-  get(name + '-status').textContent = items.length ? '' :
-    name === 'flight' ? 'No flights are available.' : 'There are no approved destinations yet. Suggest the first one below.';
   const initialItem = items.find(item => item.id === initialId);
   if (initialItem) select(initialItem);
 }
@@ -103,6 +180,9 @@ function flightDetails(flights) {
       element('h3', item.name, { id: 'flight-title' }),
       element('p', item.description)
     ];
+    if (item.date) parts.splice(2, 0, element('p', '', { class: 'flight-date' }));
+    if (item.date) parts[2].append(element('time', formatDate(item.date), { datetime: item.date }),
+      document.createTextNode(item.quality ? ' · ' + item.quality : ''));
     if (item.film) {
       const video = element('video', '', { controls: '', playsinline: '', preload: 'none',
         src: item.film, 'aria-label': item.name + ' aerial footage' });
@@ -111,12 +191,12 @@ function flightDetails(flights) {
     } else if (item.photo) {
       parts.push(element('img', '', { src: item.photo, alt: item.name + ' from above', loading: 'lazy' }));
     }
-    if (item.photo) parts.push(element('a', 'View photograph', { href: item.photo }));
+    if (item.photo && !item.date) parts.push(element('a', 'View photograph', { href: item.photo }));
     if (item.youtube) {
       const watch = new URL(item.youtube);
       const id = watch.hostname === 'www.youtube.com' ? watch.searchParams.get('v') : null;
       if (!item.film && id && /^[\w-]{11}$/.test(id)) {
-        const playerButton = element('button', 'Load flight player', { type: 'button', class: 'button primary player-trigger' });
+        const playerButton = element('button', 'Watch Film', { type: 'button', class: 'button primary player-trigger' });
         playerButton.addEventListener('click', () => {
           const start = Number.parseInt(watch.searchParams.get('t'), 10) || 0;
           const player = element('iframe', '', {
@@ -131,17 +211,22 @@ function flightDetails(flights) {
       }
       parts.push(element('a', 'Watch on YouTube', { href: item.youtube }));
     }
-    if (item.soundtrack) parts.push(element('a', 'Explore NEWITT soundtracks', { href: item.soundtrack }));
-    const nearby = flights.filter(other => other.id !== item.id &&
-      Math.hypot(other.latitude - item.latitude, (other.longitude - item.longitude) * .62) < .35);
-    if (nearby.length) {
+    if (item.soundtrack) parts.push(element('a', item.soundtrackTitle
+      ? item.soundtrackTitle + ' · ' + item.soundtrackArtist
+      : 'Explore NEWITT soundtracks', { href: item.soundtrack }));
+    const sameLocation = flights.filter(other => other.id !== item.id && placeKey(other) === placeKey(item));
+    const nearby = flights.filter(other => other.id !== item.id && !sameLocation.includes(other) &&
+      Number.isFinite(other.latitude) && Math.hypot(other.latitude - item.latitude, (other.longitude - item.longitude) * .62) < .35);
+    for (const [label, group] of [['Other recordings here', sameLocation], ['Nearby flights', nearby]]) {
+      if (!group.length) continue;
       const menu = element('div', '', { class: 'select-list' });
-      for (const other of nearby) {
-        const button = element('button', other.name, { type: 'button' });
+      for (const other of group) {
+        const title = other.name + (other.date ? ' · ' + formatDate(other.date) : '');
+        const button = element('button', title, { type: 'button' });
         button.addEventListener('click', () => select(other));
         menu.append(button);
       }
-      parts.push(element('h4', 'Nearby flights'), menu);
+      parts.push(element('h4', label), menu);
     }
     return parts;
   };
