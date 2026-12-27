@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -71,4 +72,27 @@ test('third-party players wait for a click and optimised assets remain', () => {
     assert.equal(existsSync(new URL('../public/media/brand/newitt-media-logo.webp', import.meta.url)), true);
     assert.equal(existsSync(new URL('../public/og-image.jpg', import.meta.url)), true);
     assert.equal(existsSync(new URL('../public/_headers', import.meta.url)), true);
+});
+
+test('email signature banners stay public, unlinked, and byte-stable', () => {
+    const banners = [
+        ['media/brand/sig-main.png', 'b48fde4e35eef830961598c61c6b3cac682d2d90eed206704dc930e9f39f0c57'],
+        ['media/brand/sig-skyline.png', '1183c9ed7db0b6905c5475a0f29bae1cb7cc817450b883e3e5e6343ce5424a6a'],
+        ['media/brand/sig-paranormal.png', '9c2cfbb5f52cf42f615bc57704b1eb58877786724be4a64868cc5b650f8c00db']
+    ];
+    const sitemap = read('sitemap.xml');
+    const headers = read('_headers');
+    assert.match(headers, /\/media\/\*/);
+    assert.match(headers, /Cache-Control: public, max-age=31536000, immutable/);
+    for (const [path, digest] of banners) {
+        const file = new URL('../public/' + path, import.meta.url);
+        assert.equal(existsSync(file), true);
+        const bytes = readFileSync(file);
+        assert.equal(bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])), true);
+        assert.equal(bytes.readUInt32BE(16), 960);
+        assert.equal(bytes.readUInt32BE(20), 220);
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), digest);
+        assert.doesNotMatch(sitemap, new RegExp(path.replaceAll('/', '\\/')));
+        for (const page of pages) assert.doesNotMatch(read(page), new RegExp(path.replaceAll('/', '\\/')));
+    }
 });
