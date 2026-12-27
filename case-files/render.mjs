@@ -13,7 +13,7 @@ function layout(title, main, canonicalPath = base) {
 <nav aria-label="Main navigation"><a href="/paranormal">After Dark</a><a href="${base}">Case Files</a></nav></header>
 <main id="content">${main}</main><footer><p>FROM ABOVE. AFTER DARK. AND EVERYTHING IN BETWEEN.</p><a href="/privacy">Privacy</a></footer>
 <dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><p id="viewer-title">Photograph viewer</p><button type="button" data-close>Close</button></div><div class="image-frame"><img alt=""></div>
-<div class="viewer-bar"><button type="button" data-previous>Previous</button><button type="button" data-zoom aria-pressed="false">Zoom in</button><button type="button" data-next>Next</button></div></dialog></body></html>`;
+<div class="viewer-bar"><button type="button" data-previous>Previous</button><button type="button" data-zoom aria-pressed="false">Zoom in</button><button type="button" data-next>Next</button></div></dialog><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d74dfdbf4cbb4bcda38e72a5d5943a3e"}'></script></body></html>`;
 }
 const option = (value) => `<option value="${escape(value)}">${escape(value)}</option>`;
 export function archive(records) {
