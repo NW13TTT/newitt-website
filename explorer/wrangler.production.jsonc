@@ -1,0 +1,22 @@
+{
+  "name": "newitt-skyline-explorer",
+  "main": "production.mjs",
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2026-11-22",
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.css", "**/public/*.js"], "fallthrough": true },
+    { "type": "Data", "globs": ["**/*.webp"], "fallthrough": true }
+  ],
+  "services": [
+    { "binding": "SITE", "service": "newitt-website", "environment": "production" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "newitt-skyline-explorer",
+      "database_id": "dbee4ca3-bacc-47a0-97a2-1ca6620d8a49",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
