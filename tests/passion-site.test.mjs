@@ -76,9 +76,9 @@ test('third-party players wait for a click and optimised assets remain', () => {
 
 test('email signature banners stay public, unlinked, and byte-stable', () => {
     const banners = [
-        ['media/brand/sig-main.png', 'b48fde4e35eef830961598c61c6b3cac682d2d90eed206704dc930e9f39f0c57'],
-        ['media/brand/sig-skyline.png', '1183c9ed7db0b6905c5475a0f29bae1cb7cc817450b883e3e5e6343ce5424a6a'],
-        ['media/brand/sig-paranormal.png', '9c2cfbb5f52cf42f615bc57704b1eb58877786724be4a64868cc5b650f8c00db']
+        ['media/brand/sig-main.png', '596346f5d846cb25e365bc7302bc94d398c24582ae1bd57e057fd1d836736bd2'],
+        ['media/brand/sig-skyline.png', '17a8bf0181c51ae9750dbbe879162431ee36319ba7249d494ecaaff6eee202ab'],
+        ['media/brand/sig-paranormal.png', '0bf6492d0aa1a5f2ace512d70ff073efebe6c04cd4f6d158073c2000f3127faa']
     ];
     const sitemap = read('sitemap.xml');
     const headers = read('_headers');
