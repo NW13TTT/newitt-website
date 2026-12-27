@@ -51,11 +51,27 @@
     font-weight: 600;
 }
 
+.contact-form-panel .contact-form[hidden],
+.contact-form-panel .contact-thanks[hidden],
+.contact-form-panel .contact-error[hidden],
+.contact-form-panel #contact-turnstile[hidden] {
+    display: none !important;
+}
+
 .contact-form-panel .contact-thanks,
 .contact-form-panel .contact-error {
     max-width: 42rem;
     margin-top: 18px;
     padding: 18px 0 0;
+    color: #172533;
+}
+
+.contact-form-panel .contact-thanks h3,
+.contact-form-panel .contact-error h3,
+.contact-form-panel .contact-thanks p,
+.contact-form-panel .contact-error p,
+.contact-form-panel .contact-error a {
+    color: #172533;
 }
 
 .contact-form-panel .contact-thanks h3,

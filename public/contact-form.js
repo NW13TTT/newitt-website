@@ -89,10 +89,12 @@
 
     function showThanks() {
         form.hidden = true;
+        form.style.display = 'none';
         if (failure) failure.hidden = true;
         if (thanks) {
             thanks.hidden = false;
             thanks.focus();
+            thanks.scrollIntoView({ block: 'center' });
         }
     }
 

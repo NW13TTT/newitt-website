@@ -18,6 +18,8 @@ test('contact form fields, limits and passion wording are present', () => {
     for (const area of AREAS) assert.match(html, new RegExp(`value="${area}"`));
     assert.match(html, /Thank you/);
     assert.match(html, /contact-form\.js/);
+    assert.match(read('public/contact-form.css'), /contact-form\[hidden\]/);
+    assert.match(read('public/contact-form.css'), /\.contact-thanks p/);
     assert.doesNotMatch(html, /for hire|Request a quote|client enquiry/i);
 });
 
