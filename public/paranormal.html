@@ -40,9 +40,13 @@
         content="telephone=no"
     >
 
+        <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
     <link
         rel="canonical"
-        href="https://www.newittmedia.co.uk/paranormal.html"
+        href="https://www.newittmedia.co.uk/paranormal"
     >
 
 
@@ -57,7 +61,7 @@
 
     <meta
         property="og:url"
-        content="https://www.newittmedia.co.uk/paranormal.html"
+        content="https://www.newittmedia.co.uk/paranormal"
     >
 
     <meta
@@ -70,10 +74,7 @@
         content="Paranormal investigations, haunted locations and unexplained experiences from NEWITT's Paranormal Adventures."
     >
 
-    <meta
-        property="og:image"
-        content="https://www.newittmedia.co.uk/paranormal-logo.png"
-    >
+    <meta property="og:image" content="https://www.newittmedia.co.uk/og-image.jpg">
 
     <meta
         property="og:image:alt"
@@ -105,10 +106,7 @@
         content="Paranormal investigations, haunted locations and unexplained experiences from NEWITT's Paranormal Adventures."
     >
 
-    <meta
-        name="twitter:image"
-        content="https://www.newittmedia.co.uk/paranormal-logo.png"
-    >
+    <meta name="twitter:image" content="https://www.newittmedia.co.uk/og-image.jpg">
 
     <meta
         name="twitter:image:alt"
@@ -125,115 +123,40 @@
          STRUCTURED DATA
     ====================================================== -->
 
-    <script type="application/ld+json">
+        <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "NEWITT's Paranormal Adventures",
-        "url": "https://www.newittmedia.co.uk/paranormal.html",
-        "logo": "https://www.newittmedia.co.uk/paranormal-logo.png",
-        "description": "NEWITT's Paranormal Adventures explores haunted locations, paranormal investigations and unexplained experiences.",
-        "parentOrganization": {
-            "@type": "Organization",
-            "name": "NEWITT Media",
-            "url": "https://www.newittmedia.co.uk/"
-        },
+        "@type": "LocalBusiness",
+        "name": "NEWITT Media",
+        "url": "https://www.newittmedia.co.uk/",
+        "email": "ian.newitt@gmail.com",
+        "image": "https://www.newittmedia.co.uk/og-image.jpg",
+        "logo": "https://www.newittmedia.co.uk/media/brand/newitt-media-logo.png",
+        "description": "NEWITT Media provides aerial drone video and photography, property and estate coverage, events, FPV and photography.",
+        "areaServed": ["Gloucestershire", "Gloucester", "Brockworth", "Ross-on-Wye", "Lea"],
+        "founder": { "@type": "Person", "name": "Ian Newitt" },
         "sameAs": [
+            "https://www.tiktok.com/@newittskylinemedia",
+            "https://www.youtube.com/@Newitt-skyline-media",
             "https://www.tiktok.com/@nw13ttt",
-            "https://www.youtube.com/@NewittsParanormalAdventures",
             "https://www.instagram.com/nw13ttt/",
+            "https://www.youtube.com/@NewittsParanormalAdventures",
             "https://www.facebook.com/share/1AiSkdbyM4/"
         ]
     }
     </script>
 
 
+
     <!-- =====================================================
          MASTER STYLESHEET
     ====================================================== -->
 
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
 
-
-    <!-- =====================================================
-         RESPONSIVE TIKTOK EMBED FIX
-    ====================================================== -->
-
-    <style>
-
-        .tiktok-preview {
-            width: min(100%, 430px);
-            margin: 0 auto;
-            padding: 0;
-            overflow: hidden;
-
-            border: 1px solid rgba(255, 72, 82, 0.30);
-            border-radius: 14px;
-
-            background:
-                rgba(3, 7, 13, 0.72);
-
-            box-shadow:
-                inset 0 0 38px rgba(255, 25, 40, 0.05),
-                0 18px 45px rgba(0, 0, 0, 0.30);
-
-            isolation: isolate;
-        }
-
-        .tiktok-preview .tiktok-embed {
-            width: 100% !important;
-            max-width: 430px !important;
-            min-width: 0 !important;
-
-            margin: 0 auto !important;
-        }
-
-        .tiktok-preview blockquote {
-            width: 100% !important;
-            max-width: 430px !important;
-            min-width: 0 !important;
-
-            margin: 0 auto !important;
-        }
-
-        .tiktok-preview iframe {
-            width: 100% !important;
-            max-width: 100% !important;
-            border: 0 !important;
-        }
-
-        @media (max-width: 600px) {
-
-            .tiktok-preview {
-                width: min(100%, 390px);
-                border-radius: 12px;
-            }
-
-            .tiktok-preview .tiktok-embed,
-            .tiktok-preview blockquote {
-                width: 100% !important;
-                max-width: 390px !important;
-                min-width: 0 !important;
-            }
-
-        }
-
-        @media (max-width: 380px) {
-
-            .tiktok-preview {
-                width: calc(100vw - 32px);
-            }
-
-        }
-
-    </style>
-
-    <link rel="stylesheet" href="studio.css?v=2">
-    <link rel="stylesheet" href="editorial.css?v=3">
-    <script src="editorial.js" defer></script>
+<script src="editorial.js" defer></script>
+<script src="paranormal-v520-moonlit.js?v=2" defer></script>
+<script src="paranormal-v520-paranormal.js" defer></script>
+    <link rel="stylesheet" href="bundle-paranormal.css">
 </head>
 
 
@@ -250,21 +173,22 @@
 <a class="studio-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header editorial-header">
     <div class="container nav">
-        <a class="editorial-brand" href="index.html" aria-label="NEWITT MEDIA home">
-            <span class="brand-mark"><img src="newitt-media-logo.png" alt="" width="64" height="64" fetchpriority="high"></span>
+        <a class="editorial-brand" href="/" aria-label="NEWITT MEDIA home">
+            <span class="brand-mark"><img src="media/brand/newitt-media-logo.webp" alt="" width="64" height="64" fetchpriority="high"></span>
             <span>NEWITT <strong>MEDIA</strong></span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
-        <nav class="nav-links" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="skyline.html">Skyline</a><a href="photography.html">Photography</a><a href="paranormal.html" aria-current="page">Paranormal</a><a href="contact.html">Contact</a></nav>
+        <nav class="nav-links" id="main-menu" aria-label="Main navigation"><a href="/">Home</a><a href="/services">Services</a><a href="/skyline">Skyline</a><a href="/photography">Photography</a><a href="/paranormal" aria-current="page">Paranormal</a><a href="/contact">Contact</a></nav>
         <button class="editorial-menu-open" type="button" aria-haspopup="dialog" aria-controls="editorial-menu">Index <span aria-hidden="true">+</span></button>
     </div>
 </header>
 <dialog id="editorial-menu" class="editorial-menu" aria-labelledby="editorial-menu-title">
     <div class="editorial-menu-head">
-        <div class="menu-identity"><span class="brand-mark"><img src="newitt-media-logo.png" alt="" width="64" height="64"></span><p id="editorial-menu-title">NEWITT MEDIA</p></div>
+        <div class="menu-identity"><span class="brand-mark"><img src="media/brand/newitt-media-logo.webp" alt="" width="64" height="64"></span><p id="editorial-menu-title">NEWITT MEDIA</p></div>
         <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
     </div>
-    <nav aria-label="Site index"><a href="index.html"><span aria-hidden="true">01</span> Home</a><a href="skyline.html"><span aria-hidden="true">02</span> Skyline</a><a href="photography.html"><span aria-hidden="true">03</span> Photography</a><a href="paranormal.html" aria-current="page"><span aria-hidden="true">04</span> Paranormal</a><a href="contact.html"><span aria-hidden="true">05</span> Contact</a><a href="privacy.html"><span aria-hidden="true">06</span> Privacy</a></nav>
+    <nav aria-label="Site index"><a href="/"><span aria-hidden="true">01</span> Home</a><a href="/services"><span aria-hidden="true">02</span> Services</a><a href="/skyline"><span aria-hidden="true">03</span> Skyline</a><a href="/photography"><span aria-hidden="true">04</span> Photography</a><a href="/paranormal" aria-current="page"><span aria-hidden="true">05</span> Paranormal</a><a href="/contact"><span aria-hidden="true">06</span> Contact</a><a href="/privacy"><span aria-hidden="true">07</span> Privacy</a></nav>
+    <a class="editorial-menu-quote" href="/contact#quote">Request a quote</a>
 </dialog>
 
 
@@ -279,24 +203,22 @@
      PARANORMAL HERO
 ===================================================== -->
 
-<section class="paranormal-hero division-opening" data-lens="paranormal">
+<section class="paranormal-hero division-opening" data-lens="paranormal" aria-labelledby="after-dark-title">
+    <figure class="after-dark-mark"><img src="media/moonlit/after-dark.webp" width="700" height="700" alt="NEWITT's Paranormal Adventures teal skull emblem" fetchpriority="high"></figure>
 
 
     <div class="container paranormal-hero-content">
 
-        <img
-            src="paranormal-logo.png"
-            alt="NEWITT's Paranormal Adventures"
-            class="page-logo paranormal-logo"
-        >
+        
 
         <div class="eyebrow">
             NEWITT's Paranormal Adventures
         </div>
 
-        <h1>
-            <span>After Dark.</span>
+        <h1 id="after-dark-title">
+            <span>Paranormal investigations <em>after dark.</em></span>
         </h1>
+        <p class="hero-tagline">After Dark.</p>
 
         <p>
             Paranormal investigations, haunted locations,
@@ -304,12 +226,15 @@
         </p>
 
         <div class="hero-actions">
+            <a class="button primary" href="#investigations">Explore investigations <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#original-soundtracks">Original soundtracks</a>
+
 
             <a
                 href="https://www.tiktok.com/@nw13ttt"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="button primary"
+                class="button secondary"
             >
                 Follow on TikTok
             </a>
@@ -323,7 +248,7 @@
                 YouTube
             </a>
 
-        </div>
+        <a class="button primary" href="/paranormal/case-files">Open the Case Files <span aria-hidden="true">↗</span></a></div>
 
     </div>
 
@@ -334,7 +259,7 @@
      ABOUT
 ===================================================== -->
 
-<section class="about">
+<section class="about paranormal-investigations" id="investigations" aria-labelledby="investigations-title">
 
     <div class="container">
 
@@ -344,7 +269,7 @@
                 The Adventure
             </div>
 
-            <h2>
+            <h2 id="investigations-title">
                 Into the
                 <span>unknown.</span>
             </h2>
@@ -358,62 +283,60 @@
         </div>
 
 
-        <div class="investigation-grid">
+        <div class="investigation-layout">
+            <figure class="paranormal-location">
+                <img src="media/photography/gloucester-02-960.webp"
+                     srcset="media/photography/gloucester-02-480.webp 480w, media/photography/gloucester-02-960.webp 960w, media/photography/gloucester-02-1440.webp 1440w"
+                     sizes="(max-width: 800px) 94vw, 52vw"
+                     width="960" height="540" alt="Aerial view of Gloucester Prison and the surrounding streets"
+                     loading="lazy" decoding="async">
+                <figcaption>Gloucester Prison · Location photography by NEWITT Skyline Media</figcaption>
+            </figure>
+            <div class="investigation-grid">
 
-            <article class="investigation-card">
+                <article class="investigation-card">
 
-                <div class="photography-focus-icon">
-                    ◉
-                </div>
+                    <h3>
+                        Paranormal Investigations
+                    </h3>
 
-                <h3>
-                    Paranormal Investigations
-                </h3>
+                    <p>
+                        Investigating locations associated with
+                        reported paranormal activity and unexplained
+                        experiences.
+                    </p>
 
-                <p>
-                    Investigating locations associated with
-                    reported paranormal activity and unexplained
-                    experiences.
-                </p>
-
-            </article>
-
-
-            <article class="investigation-card">
-
-                <div class="photography-focus-icon">
-                    ◇
-                </div>
-
-                <h3>
-                    Haunted Locations
-                </h3>
-
-                <p>
-                    Exploring historic and unusual locations
-                    with fascinating stories waiting to be uncovered.
-                </p>
-
-            </article>
+                </article>
 
 
-            <article class="investigation-card">
+                <article class="investigation-card">
 
-                <div class="photography-focus-icon">
-                    ◎
-                </div>
+                    <h3>
+                        Haunted Locations
+                    </h3>
 
-                <h3>
-                    After Dark
-                </h3>
+                    <p>
+                        Exploring historic and unusual locations
+                        with fascinating stories waiting to be uncovered.
+                    </p>
 
-                <p>
-                    Real locations, real investigations and
-                    the atmosphere that comes when the lights go out.
-                </p>
+                </article>
 
-            </article>
 
+                <article class="investigation-card">
+
+                    <h3>
+                        After Dark
+                    </h3>
+
+                    <p>
+                        Real locations, real investigations and
+                        the atmosphere that comes when the lights go out.
+                    </p>
+
+                </article>
+
+            </div>
         </div>
 
     </div>
@@ -421,11 +344,31 @@
 </section>
 
 
+<section class="after-dark-soundtrack" id="original-soundtracks" aria-labelledby="original-soundtracks-title">
+    <div class="container after-dark-record">
+        <div class="after-dark-record-art">
+            <img src="media/moonlit/after-dark.webp" alt="NEWITT's Paranormal Adventures skull emblem" width="700" height="700" loading="lazy" decoding="async">
+        </div>
+        <div class="after-dark-record-copy">
+            <p class="original-label">Original Soundtracks · NEWITT's Paranormal Adventures</p>
+            <h2 id="original-soundtracks-title">The Third Knock Was Inside</h2>
+            <p class="after-dark-release">Forthcoming soundtrack by NEWITT MEDIA</p>
+            <span class="after-dark-knocks" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p>Two quick guitar strikes. A pause. A third strike rings out. The track builds around that motif with downtuned guitars, fuzz bass, floor toms, cathedral organ and a haunting choir.</p>
+            <dl class="after-dark-specs">
+                <div><dt>Genre</dt><dd>British gothic doom rock</dd></div>
+                <div><dt>Tempo</dt><dd>65 BPM</dd></div>
+                <div><dt>Key</dt><dd>D minor</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
 <!-- =====================================================
      TIKTOK PREVIEW
 ===================================================== -->
 
-<section class="about">
+<section class="about paranormal-channels" aria-labelledby="tiktok-title">
 
     <div class="container">
 
@@ -435,7 +378,7 @@
                 TikTok
             </div>
 
-            <h2>
+            <h2 id="tiktok-title">
                 Follow the
                 <span>adventure.</span>
             </h2>
@@ -452,7 +395,8 @@
              RESPONSIVE TIKTOK CREATOR PROFILE
         ================================================== -->
 
-        <div class="tiktok-preview">
+        <details class="tiktok-preview">
+            <summary>Show TikTok profile</summary>
 
             <blockquote
                 class="tiktok-embed"
@@ -474,8 +418,7 @@
                 </section>
 
             </blockquote>
-
-        </div>
+        </details>
 
 
         <div class="hero-actions">
@@ -500,7 +443,7 @@
      SOCIAL MEDIA
 ===================================================== -->
 
-<section class="about">
+<section class="about paranormal-channels paranormal-social" aria-labelledby="paranormal-social-title">
 
     <div class="container">
 
@@ -510,7 +453,7 @@
                 Social Media
             </div>
 
-            <h2>
+            <h2 id="paranormal-social-title">
                 Follow the
                 <span>investigation.</span>
             </h2>
@@ -571,6 +514,8 @@
      NEWITT MEDIA CROSS-LINK
 ===================================================== -->
 
+
+
 <section class="home-cta">
 
     <div class="container">
@@ -595,7 +540,7 @@
             <div class="hero-actions">
 
                 <a
-                    href="skyline.html"
+                    href="/skyline"
                     class="button primary"
                 >
                     Skyline
@@ -603,7 +548,7 @@
 
 
                 <a
-                    href="photography.html"
+                    href="/photography"
                     class="button secondary"
                 >
                     Photography
@@ -611,7 +556,7 @@
 
 
                 <a
-                    href="contact.html"
+                    href="/contact"
                     class="button secondary"
                 >
                     Contact
@@ -651,13 +596,13 @@
     <div class="container">
         <div class="editorial-footer-grid">
             <div>
-                <a class="editorial-brand" href="index.html"><img src="newitt-media-logo.png" alt="" width="52" height="52"><span>NEWITT <strong>MEDIA</strong></span></a>
+                <a class="editorial-brand" href="/"><img src="media/brand/newitt-media-logo.webp" loading="lazy" decoding="async" alt="" width="52" height="52"><span>NEWITT <strong>MEDIA</strong></span></a>
                 <p>From above. After dark. And everything in between.</p>
             </div>
-            <nav class="studio-footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="skyline.html">Skyline</a><a href="photography.html">Photography</a><a href="paranormal.html" aria-current="page">Paranormal</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+            <nav class="studio-footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/services">Services</a><a href="/skyline">Skyline</a><a href="/photography">Photography</a><a href="/paranormal" aria-current="page">Paranormal</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
             <div class="editorial-footer-contact">
-                <a href="mailto:newittmedia@gmail.com">newittmedia@gmail.com</a>
-                <a href="index.html#social">Social channels</a>
+                <a href="mailto:ian.newitt@gmail.com">ian.newitt@gmail.com</a>
+                <a href="/#social">Social channels</a>
                 <a href="https://newittmedia.co.uk/">newittmedia.co.uk</a>
             </div>
         </div>
@@ -670,10 +615,6 @@
      TIKTOK EMBED ENGINE
 ===================================================== -->
 
-<script
-    async
-    src="https://www.tiktok.com/embed.js"
-></script>
 
 
 <!-- =====================================================
