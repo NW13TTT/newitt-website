@@ -40,13 +40,9 @@
         content="telephone=no"
     >
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-    <link rel="manifest" href="/manifest.json">
     <link
         rel="canonical"
-        href="https://www.newittmedia.co.uk/paranormal"
+        href="https://www.newittmedia.co.uk/paranormal.html"
     >
 
 
@@ -61,7 +57,7 @@
 
     <meta
         property="og:url"
-        content="https://www.newittmedia.co.uk/paranormal"
+        content="https://www.newittmedia.co.uk/paranormal.html"
     >
 
     <meta
@@ -74,7 +70,10 @@
         content="Paranormal investigations, haunted locations and unexplained experiences from NEWITT's Paranormal Adventures."
     >
 
-    <meta property="og:image" content="https://www.newittmedia.co.uk/og-image.jpg">
+    <meta
+        property="og:image"
+        content="https://www.newittmedia.co.uk/paranormal-logo.png"
+    >
 
     <meta
         property="og:image:alt"
@@ -106,7 +105,10 @@
         content="Paranormal investigations, haunted locations and unexplained experiences from NEWITT's Paranormal Adventures."
     >
 
-    <meta name="twitter:image" content="https://www.newittmedia.co.uk/og-image.jpg">
+    <meta
+        name="twitter:image"
+        content="https://www.newittmedia.co.uk/paranormal-logo.png"
+    >
 
     <meta
         name="twitter:image:alt"
@@ -123,40 +125,46 @@
          STRUCTURED DATA
     ====================================================== -->
 
-        <script type="application/ld+json">
+    <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "NEWITT Media",
-        "url": "https://www.newittmedia.co.uk/",
-        "email": "ian.newitt@gmail.com",
-        "image": "https://www.newittmedia.co.uk/og-image.jpg",
-        "logo": "https://www.newittmedia.co.uk/media/brand/newitt-media-logo.png",
-        "description": "NEWITT Media provides aerial drone video and photography, property and estate coverage, events, FPV and photography.",
-        "areaServed": ["Gloucestershire", "Gloucester", "Brockworth", "Ross-on-Wye", "Lea"],
-        "founder": { "@type": "Person", "name": "Ian Newitt" },
+        "@type": "Organization",
+        "name": "NEWITT's Paranormal Adventures",
+        "url": "https://www.newittmedia.co.uk/paranormal.html",
+        "logo": "https://www.newittmedia.co.uk/paranormal-logo.png",
+        "description": "NEWITT's Paranormal Adventures explores haunted locations, paranormal investigations and unexplained experiences.",
+        "parentOrganization": {
+            "@type": "Organization",
+            "name": "NEWITT Media",
+            "url": "https://www.newittmedia.co.uk/"
+        },
         "sameAs": [
-            "https://www.tiktok.com/@newittskylinemedia",
-            "https://www.youtube.com/@Newitt-skyline-media",
             "https://www.tiktok.com/@nw13ttt",
-            "https://www.instagram.com/nw13ttt/",
             "https://www.youtube.com/@NewittsParanormalAdventures",
+            "https://www.instagram.com/nw13ttt/",
             "https://www.facebook.com/share/1AiSkdbyM4/"
         ]
     }
     </script>
 
 
-
     <!-- =====================================================
          MASTER STYLESHEET
     ====================================================== -->
 
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
 
-<script src="editorial.js" defer></script>
-<script src="paranormal-v520-moonlit.js?v=2" defer></script>
-<script src="paranormal-v520-paranormal.js" defer></script>
-    <link rel="stylesheet" href="bundle-paranormal.css">
+
+    <link rel="stylesheet" href="studio.css?v=2">
+    <link rel="stylesheet" href="paranormal-v520-editorial.css?v=4">
+    <script src="editorial.js" defer></script>
+    <link rel="stylesheet" href="paranormal-v520-moonlit.css?v=3">
+    <script src="paranormal-v520-moonlit.js?v=2" defer></script>
+    <link rel="stylesheet" href="paranormal-v520-paranormal.css">
+    <script src="paranormal-v520-paranormal.js" defer></script>
 </head>
 
 
@@ -173,22 +181,21 @@
 <a class="studio-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header editorial-header">
     <div class="container nav">
-        <a class="editorial-brand" href="/" aria-label="NEWITT MEDIA home">
-            <span class="brand-mark"><img src="media/brand/newitt-media-logo.webp" alt="" width="64" height="64" fetchpriority="high"></span>
+        <a class="editorial-brand" href="index.html" aria-label="NEWITT MEDIA home">
+            <span class="brand-mark"><img src="newitt-media-logo.png" srcset="media/header-emblem.webp" alt="" width="64" height="64" fetchpriority="high"></span>
             <span>NEWITT <strong>MEDIA</strong></span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
-        <nav class="nav-links" id="main-menu" aria-label="Main navigation"><a href="/">Home</a><a href="/services">Services</a><a href="/skyline">Skyline</a><a href="/photography">Photography</a><a href="/paranormal" aria-current="page">Paranormal</a><a href="/contact">Contact</a></nav>
+        <nav class="nav-links" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="skyline.html">Skyline</a><a href="photography.html">Photography</a><a href="paranormal.html" aria-current="page">Paranormal</a><a href="contact.html">Contact</a></nav>
         <button class="editorial-menu-open" type="button" aria-haspopup="dialog" aria-controls="editorial-menu">Index <span aria-hidden="true">+</span></button>
     </div>
 </header>
 <dialog id="editorial-menu" class="editorial-menu" aria-labelledby="editorial-menu-title">
     <div class="editorial-menu-head">
-        <div class="menu-identity"><span class="brand-mark"><img src="media/brand/newitt-media-logo.webp" alt="" width="64" height="64"></span><p id="editorial-menu-title">NEWITT MEDIA</p></div>
+        <div class="menu-identity"><span class="brand-mark"><img src="newitt-media-logo.png" srcset="media/header-emblem.webp" alt="" width="64" height="64"></span><p id="editorial-menu-title">NEWITT MEDIA</p></div>
         <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
     </div>
-    <nav aria-label="Site index"><a href="/"><span aria-hidden="true">01</span> Home</a><a href="/services"><span aria-hidden="true">02</span> Services</a><a href="/skyline"><span aria-hidden="true">03</span> Skyline</a><a href="/photography"><span aria-hidden="true">04</span> Photography</a><a href="/paranormal" aria-current="page"><span aria-hidden="true">05</span> Paranormal</a><a href="/contact"><span aria-hidden="true">06</span> Contact</a><a href="/privacy"><span aria-hidden="true">07</span> Privacy</a></nav>
-    <a class="editorial-menu-quote" href="/contact#quote">Request a quote</a>
+    <nav aria-label="Site index"><a href="index.html"><span aria-hidden="true">01</span> Home</a><a href="skyline.html"><span aria-hidden="true">02</span> Skyline</a><a href="photography.html"><span aria-hidden="true">03</span> Photography</a><a href="paranormal.html" aria-current="page"><span aria-hidden="true">04</span> Paranormal</a><a href="contact.html"><span aria-hidden="true">05</span> Contact</a><a href="privacy.html"><span aria-hidden="true">06</span> Privacy</a></nav>
 </dialog>
 
 
@@ -204,7 +211,7 @@
 ===================================================== -->
 
 <section class="paranormal-hero division-opening" data-lens="paranormal" aria-labelledby="after-dark-title">
-    <figure class="after-dark-mark"><img src="media/moonlit/after-dark.webp" width="700" height="700" alt="NEWITT's Paranormal Adventures teal skull emblem" fetchpriority="high"></figure>
+    <figure class="after-dark-mark"><img src="media/moonlit/after-dark.webp" width="700" height="700" alt="Newitt’s Paranormal Adventures teal skull emblem" fetchpriority="high"></figure>
 
 
     <div class="container paranormal-hero-content">
@@ -216,9 +223,8 @@
         </div>
 
         <h1 id="after-dark-title">
-            <span>Paranormal investigations <em>after dark.</em></span>
+            <span>After <em>Dark.</em></span>
         </h1>
-        <p class="hero-tagline">After Dark.</p>
 
         <p>
             Paranormal investigations, haunted locations,
@@ -248,7 +254,7 @@
                 YouTube
             </a>
 
-        <a class="button primary" href="/paranormal/case-files">Open the Case Files <span aria-hidden="true">↗</span></a></div>
+        </div>
 
     </div>
 
@@ -347,10 +353,10 @@
 <section class="after-dark-soundtrack" id="original-soundtracks" aria-labelledby="original-soundtracks-title">
     <div class="container after-dark-record">
         <div class="after-dark-record-art">
-            <img src="media/moonlit/after-dark.webp" alt="NEWITT's Paranormal Adventures skull emblem" width="700" height="700" loading="lazy" decoding="async">
+            <img src="media/moonlit/after-dark.webp" alt="Newitt’s Paranormal Adventures skull emblem" width="700" height="700" loading="lazy" decoding="async">
         </div>
         <div class="after-dark-record-copy">
-            <p class="original-label">Original Soundtracks · NEWITT's Paranormal Adventures</p>
+            <p class="original-label">Original Soundtracks · Newitt’s Paranormal Adventures</p>
             <h2 id="original-soundtracks-title">The Third Knock Was Inside</h2>
             <p class="after-dark-release">Forthcoming soundtrack by NEWITT MEDIA</p>
             <span class="after-dark-knocks" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -540,7 +546,7 @@
             <div class="hero-actions">
 
                 <a
-                    href="/skyline"
+                    href="skyline.html"
                     class="button primary"
                 >
                     Skyline
@@ -548,7 +554,7 @@
 
 
                 <a
-                    href="/photography"
+                    href="photography.html"
                     class="button secondary"
                 >
                     Photography
@@ -556,7 +562,7 @@
 
 
                 <a
-                    href="/contact"
+                    href="contact.html"
                     class="button secondary"
                 >
                     Contact
@@ -596,13 +602,13 @@
     <div class="container">
         <div class="editorial-footer-grid">
             <div>
-                <a class="editorial-brand" href="/"><img src="media/brand/newitt-media-logo.webp" loading="lazy" decoding="async" alt="" width="52" height="52"><span>NEWITT <strong>MEDIA</strong></span></a>
+                <a class="editorial-brand" href="index.html"><img src="newitt-media-logo.png" srcset="media/header-emblem.webp" loading="lazy" decoding="async" alt="" width="52" height="52"><span>NEWITT <strong>MEDIA</strong></span></a>
                 <p>From above. After dark. And everything in between.</p>
             </div>
-            <nav class="studio-footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/services">Services</a><a href="/skyline">Skyline</a><a href="/photography">Photography</a><a href="/paranormal" aria-current="page">Paranormal</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
+            <nav class="studio-footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="skyline.html">Skyline</a><a href="photography.html">Photography</a><a href="paranormal.html" aria-current="page">Paranormal</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
             <div class="editorial-footer-contact">
-                <a href="mailto:ian.newitt@gmail.com">ian.newitt@gmail.com</a>
-                <a href="/#social">Social channels</a>
+                <a href="mailto:newittmedia@gmail.com">newittmedia@gmail.com</a>
+                <a href="index.html#social">Social channels</a>
                 <a href="https://newittmedia.co.uk/">newittmedia.co.uk</a>
             </div>
         </div>
