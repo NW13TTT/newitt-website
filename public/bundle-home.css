@@ -4219,3 +4219,226 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
         grid-template-columns: 1fr;
     }
 }
+/* atelier.css */
+/* Premium cinematic layer. Keeps the moonlit navy, ice blue and ivory. */
+
+:root {
+    --atelier-navy: #07111c;
+    --atelier-ink: #101820;
+    --atelier-ivory: #f4efe6;
+    --atelier-blue: #a7d6ff;
+    --atelier-line: #a7d6ff3d;
+}
+
+.home-page .editorial-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+    background: linear-gradient(#07111cf2, #07111c00);
+    border-bottom: 0;
+}
+
+.cinema-hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    background: #04080e;
+    color: #f6f3ee;
+}
+
+.cinema-hero-media,
+.cinema-hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cinema-hero-media img {
+    object-fit: cover;
+    object-position: center 42%;
+    transform: scale(1.06);
+}
+
+.cinema-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, #07111c66 0%, #07111c14 34%, #07111cd9 100%),
+        linear-gradient(90deg, #07111cb8 0%, #07111c33 58%, transparent 100%);
+    pointer-events: none;
+}
+
+.cinema-hero-copy {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 140px 0 72px;
+}
+
+.cinema-hero .eyebrow {
+    margin: 0 0 16px;
+    color: var(--atelier-blue);
+    letter-spacing: .18em;
+}
+
+.cinema-hero h1 {
+    max-width: 11ch;
+    margin: 0;
+    font: 400 clamp(3.1rem, 8vw, 7.2rem)/.88 Georgia, "Times New Roman", serif;
+    letter-spacing: -.05em;
+}
+
+.cinema-hero h1 em {
+    display: block;
+    font-style: italic;
+    color: #d7ecff;
+}
+
+.cinema-hero-lead {
+    max-width: 38ch;
+    margin: 22px 0 0;
+    color: #e7eef5;
+    font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+    line-height: 1.55;
+}
+
+.cinema-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    align-items: center;
+    margin-top: 28px;
+}
+
+.cinema-hero .editorial-action,
+.home-page .editorial-action {
+    background: var(--atelier-blue);
+    color: #07131e;
+}
+
+.cinema-scroll {
+    color: #f6f3ee;
+    text-decoration: none;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .78rem;
+}
+
+.home-page .showreel-band,
+.home-page .worlds,
+.home-page .portfolio-band,
+.home-page .process-band,
+.home-page .hire-band {
+    padding-block: clamp(72px, 10vw, 128px);
+}
+
+.home-page .showreel-frame {
+    border: 0;
+    box-shadow: 0 30px 80px #00000066;
+}
+
+.home-page .portfolio-grid {
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 18px;
+}
+
+.home-page .portfolio-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+.home-page .portfolio-card img {
+    aspect-ratio: 16 / 11;
+    transition: transform .7s ease;
+}
+
+.home-page .portfolio-card:first-child {
+    grid-row: span 2;
+}
+
+.home-page .portfolio-card:first-child img {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 420px;
+}
+
+.home-page .portfolio-card h3,
+.home-page .portfolio-card p {
+    padding-inline: 2px;
+}
+
+.home-page .portfolio-card h3 {
+    margin-top: 12px;
+    font: 400 1.45rem/1.1 Georgia, "Times New Roman", serif;
+}
+
+.home-page .process-list li,
+.home-page .hire-card,
+.services-page .service-card {
+    background: #0c1a2a;
+    border-color: var(--atelier-line);
+}
+
+.studio-page .studio-opening-image img,
+.photography-page .photography-hero-image img,
+.contact-page .studio-opening-image img {
+    min-height: 420px;
+    object-fit: cover;
+}
+
+.studio-page h1,
+.photography-page h1,
+.contact-page h1,
+.privacy-page h1,
+.skyline-page h1,
+.paranormal-page h1 {
+    letter-spacing: -.045em;
+}
+
+.site-footer.editorial-footer {
+    padding-top: 28px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cinema-hero-media img {
+        transition: transform 1.2s ease;
+    }
+    .home-page .portfolio-card:hover img,
+    .home-page .portfolio-card:focus-visible img {
+        transform: scale(1.035);
+    }
+}
+
+@media (max-width: 980px) {
+    .home-page .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .home-page .portfolio-card:first-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+    .home-page .portfolio-card:first-child img {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 700px) {
+    .cinema-hero-copy {
+        width: min(1120px, calc(100% - 28px));
+        padding: 120px 0 48px;
+    }
+    .cinema-hero h1 {
+        max-width: 9ch;
+    }
+    .home-page .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
