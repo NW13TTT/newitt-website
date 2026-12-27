@@ -407,7 +407,7 @@ main section[class*="hero"] .hero-actions { justify-content: flex-start; }
     background: linear-gradient(0deg, #101112 5%, transparent 90%);
 }
 .newitt-intro-skyline, .newitt-intro-skyline:hover {
-    background: url("media/skyline/Gloucester-prison-aerial-03.webp") center / cover;
+    background: #101820;
 }
 .newitt-intro-paranormal:hover, .newitt-intro-photography:hover { background: #27292b; }
 .newitt-intro-world .newitt-intro-text { text-align: left; }

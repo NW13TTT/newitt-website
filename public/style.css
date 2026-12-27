@@ -38,7 +38,7 @@ body {
             rgba(2, 3, 5, 0.08),
             rgba(2, 3, 5, 0.22)
         ),
-        url("background.png") center top / cover no-repeat fixed;
+        #020305;
 
     color: #f4f7fa;
 
@@ -1962,7 +1962,7 @@ h2 span,
                 rgba(2, 3, 5, 0.08),
                 rgba(2, 3, 5, 0.22)
             ),
-            url("background.png");
+            none;
 
         background-position:
             center top;

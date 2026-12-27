@@ -4,9 +4,19 @@ const escape = (value = '') => String(value).replace(/[&<>"']/g, character =>
 const dateLabel = (value) => value ? new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(value)) : '';
 const label = (type) => ({ photo: 'Photography', video: 'Video', youtube: 'Video', audio: 'Audio' })[type];
 
-function layout(title, main, canonicalPath = base) {
+const shareAlt = 'NEWITT MEDIA logo over an aerial photograph, with the line New perspectives. New horizons.';
+function layout(title, main, canonicalPath = base, description = 'Paranormal investigation case files from NEWITT\'s Paranormal Adventures, shared as a passion for historic places after dark.') {
+  const pageTitle = `${escape(title)} | NEWITT MEDIA`;
+  const canonical = `https://www.newittmedia.co.uk${canonicalPath}`;
+  const summary = escape(description);
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://www.newittmedia.co.uk${canonicalPath}"><title>${escape(title)} | NEWITT MEDIA</title>
+<meta name="description" content="${summary}"><meta name="robots" content="index,follow"><link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${pageTitle}">
+<meta property="og:description" content="${summary}"><meta property="og:image" content="https://www.newittmedia.co.uk/og-image.jpg">
+<meta property="og:image:alt" content="${shareAlt}"><meta property="og:site_name" content="NEWITT Media">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${pageTitle}">
+<meta name="twitter:description" content="${summary}"><meta name="twitter:image" content="https://www.newittmedia.co.uk/og-image.jpg">
+<title>${pageTitle}</title>
 <link rel="stylesheet" href="${base}/case-files.css"><script defer src="${base}/case-files.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header class="mast"><a class="brand" href="/"><img src="/media/header-emblem.webp" alt="" width="48" height="48">NEWITT MEDIA</a>
@@ -35,7 +45,8 @@ export function archive(records) {
 <a href="${base}/${escape(record.id)}"><img src="${escape(record.cover)}" width="1440" height="810" loading="lazy" alt="${escape(record.title)} case file cover"><div class="case-card-body">
 <p class="eyebrow">${escape(record.label)}</p><h3>${escape(record.title)}</h3><p>${escape(record.location)} · ${escape(dateLabel(record.date))}</p>
 <p>${escape(record.summary)}</p><span class="text-link">Open case file ↗</span></div></a></article>`).join('')}</div>
-${records.length ? '' : '<p>No case files are ready to share yet.</p>'}</section>`, base);
+${records.length ? '' : '<p>No case files are ready to share yet.</p>'}</section>`, base,
+    'Paranormal investigation case files from NEWITT\'s Paranormal Adventures, a personal passion for historic places after dark.');
 }
 function evidence(item) {
   let media;
@@ -68,5 +79,13 @@ export function casePage(record) {
 <section id="evidence"><h2>Evidence room</h2><p>Location photographs and a related public video. Original investigation audio and footage are awaiting publication clearance.</p>
 <div class="evidence-grid">${record.evidence.map(evidence).join('')}</div></section>
 <section id="findings"><p class="eyebrow">What the record supports</p><h2>Findings</h2><p>${escape(record.findings)}</p></section>
-</div></div>`, `${base}/${record.id}`);
+</div></div>`, `${base}/${record.id}`,
+    `${record.summary} A personal case file from NEWITT's Paranormal Adventures.`);
+}
+
+export function missingPage() {
+  return layout('Case file not found', `<section class="wrap section"><p class="eyebrow">NEWITT's Paranormal Adventures</p>
+<h1>This case file is not here.</h1><p>The archive and the rest of this passion project are still available from the main pages.</p>
+<p><a class="action" href="/">Home</a> · <a href="/skyline">Skyline</a> · <a href="/photography">Photography</a> · <a href="/paranormal">Paranormal</a> · <a href="${base}">Case Files</a></p></section>`,
+    base, 'This case file is not on the NEWITT Media site. Return home, or open Skyline, Photography or Paranormal.');
 }
