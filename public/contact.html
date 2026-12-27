@@ -133,6 +133,7 @@
 <script src="editorial.js" defer></script>
 
     <link rel="stylesheet" href="bundle-contact.css">
+    <link rel="stylesheet" href="contact-form.css">
 </head>
 
 
@@ -216,7 +217,7 @@
         </div>
 
         <div class="hero-actions studio-actions">
-            <a class="button primary" href="mailto:ian.newitt@gmail.com">Email NEWITT Media <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="#hello">Get in contact <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#contact-options">Choose who to write to <span aria-hidden="true">↓</span></a>
         </div>
 
@@ -327,10 +328,10 @@
 
                 <a
                     class="button primary"
-                    href="mailto:ian.newitt@gmail.com"
-                    aria-label="Email NEWITT Media"
+                    href="#hello"
+                    aria-label="Get in contact with NEWITT Media"
                 >
-                    Contact NEWITT Media
+                    Get in contact
                 </a>
 
             </article>
@@ -342,11 +343,56 @@
 
 </section>
 
-<section class="quote-panel" id="hello" aria-labelledby="hello-title">
+<section class="quote-panel contact-form-panel" id="hello" aria-labelledby="hello-title">
     <div class="container">
         <p class="eyebrow">Say hello</p>
-        <h2 id="hello-title">Get in touch</h2>
-        <p class="quote-help">Write to <a href="mailto:ian.newitt@gmail.com">ian.newitt@gmail.com</a>. A short hello about a film, a photograph or a place is enough.</p>
+        <h2 id="hello-title">Get in contact</h2>
+        <p class="quote-help">A short hello about a film, a photograph or a place is enough. You can also write to <a href="mailto:ian.newitt@gmail.com">ian.newitt@gmail.com</a>.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+            <label>
+                Name
+                <input name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="error-name">
+                <span class="field-error" id="error-name"></span>
+            </label>
+            <label>
+                Email
+                <input name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="error-email">
+                <span class="field-error" id="error-email"></span>
+            </label>
+            <label>
+                Area
+                <select name="area" required aria-describedby="error-area">
+                    <option value="">Choose one</option>
+                    <option value="Skyline">Skyline</option>
+                    <option value="Paranormal">Paranormal</option>
+                    <option value="Photography">Photography</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="error-area"></span>
+            </label>
+            <label>
+                Message
+                <textarea name="message" maxlength="4000" required aria-describedby="error-message"></textarea>
+                <span class="field-error" id="error-message"></span>
+            </label>
+            <div class="hp-field" aria-hidden="true">
+                <label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div id="contact-turnstile" hidden></div>
+            <p class="form-status" id="contact-form-status" role="status"></p>
+            <button class="button primary" type="submit">Send message</button>
+        </form>
+
+        <div class="contact-thanks" id="contact-thanks" hidden tabindex="-1">
+            <h3>Thank you.</h3>
+            <p>Your message is with me. If a reply is needed, I will write back to the email you left.</p>
+        </div>
+
+        <div class="contact-error" id="contact-error" hidden>
+            <h3>That did not send.</h3>
+            <p data-error-copy>Please try again, or write to <a href="mailto:ian.newitt@gmail.com">ian.newitt@gmail.com</a>.</p>
+        </div>
     </div>
 </section>
 
@@ -380,6 +426,7 @@
             </div>
             <nav class="studio-footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/about">About</a><a href="/skyline">Skyline</a><a href="/photography">Photography</a><a href="/paranormal">Paranormal</a><a href="/contact" aria-current="page">Contact</a><a href="/privacy">Privacy</a></nav>
             <div class="editorial-footer-contact">
+                <a class="footer-contact-link" href="/contact#hello">Get in contact</a>
                 <a href="mailto:ian.newitt@gmail.com">ian.newitt@gmail.com</a>
                 <a href="/#social">Social channels</a>
                 <a href="https://newittmedia.co.uk/">newittmedia.co.uk</a>
@@ -401,6 +448,7 @@
 
 
 <script src="motion.js" defer></script>
+<script src="contact-form.js" defer></script>
 </body>
 
 </html>

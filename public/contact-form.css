@@ -1,0 +1,97 @@
+.contact-form-panel .contact-form {
+    display: grid;
+    gap: 16px;
+    max-width: 42rem;
+    margin-top: 22px;
+}
+
+.contact-form-panel .contact-form label {
+    display: grid;
+    gap: 6px;
+    color: #172533;
+    font-weight: 650;
+}
+
+.contact-form-panel .contact-form input,
+.contact-form-panel .contact-form select,
+.contact-form-panel .contact-form textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #8aa0b3;
+    background: #fffaf0;
+    color: #172533;
+    font: inherit;
+}
+
+.contact-form-panel .contact-form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.contact-form-panel .contact-form .button.primary {
+    justify-self: start;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 0;
+    background: #101d2a;
+    color: #f7f5e9;
+    cursor: pointer;
+}
+
+.contact-form-panel .contact-form .button.primary:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.contact-form-panel .field-error,
+.contact-form-panel .form-status {
+    margin: 0;
+    color: #8a2b2b;
+    font-weight: 600;
+}
+
+.contact-form-panel .contact-form[hidden],
+.contact-form-panel .contact-thanks[hidden],
+.contact-form-panel .contact-error[hidden],
+.contact-form-panel #contact-turnstile[hidden] {
+    display: none !important;
+}
+
+.contact-form-panel .contact-thanks,
+.contact-form-panel .contact-error {
+    max-width: 42rem;
+    margin-top: 18px;
+    padding: 18px 0 0;
+    color: #172533;
+}
+
+.contact-form-panel .contact-thanks h3,
+.contact-form-panel .contact-error h3,
+.contact-form-panel .contact-thanks p,
+.contact-form-panel .contact-error p,
+.contact-form-panel .contact-error a {
+    color: #172533;
+}
+
+.contact-form-panel .contact-thanks h3,
+.contact-form-panel .contact-error h3 {
+    margin: 0 0 8px;
+    font: 400 clamp(1.6rem, 3vw, 2.3rem)/1.1 Georgia, serif;
+}
+
+.contact-form-panel .hp-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.contact-form-panel .quiet-mail {
+    margin-top: 18px;
+}
+
+.editorial-footer-contact .footer-contact-link {
+    font-weight: 700;
+}

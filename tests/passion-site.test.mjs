@@ -30,6 +30,8 @@ test('contact emails stay within the approved addresses', () => {
     assert.match(contact, /mailto:n\.skyline\.media@gmail\.com/);
     assert.match(contact, /mailto:nw13ttt@gmail\.com/);
     assert.match(contact, /Get in touch/);
+    assert.match(contact, /Get in contact/);
+    assert.match(contact, /id="contact-form"/);
     assert.doesNotMatch(contact, /data-quote-form|quote\.js/);
 });
 
