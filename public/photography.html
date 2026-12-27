@@ -40,9 +40,13 @@
         content="telephone=no"
     >
 
+        <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
     <link
         rel="canonical"
-        href="https://www.newittmedia.co.uk/photography.html"
+        href="https://www.newittmedia.co.uk/photography"
     >
 
 
@@ -57,7 +61,7 @@
 
     <meta
         property="og:url"
-        content="https://www.newittmedia.co.uk/photography.html"
+        content="https://www.newittmedia.co.uk/photography"
     >
 
     <meta
@@ -70,10 +74,7 @@
         content="Photography from NEWITT Media, capturing people, places, landscapes and adventures."
     >
 
-    <meta
-        property="og:image"
-        content="https://www.newittmedia.co.uk/newitt-media-logo.png"
-    >
+    <meta property="og:image" content="https://www.newittmedia.co.uk/og-image.jpg">
 
     <meta
         property="og:image:alt"
@@ -105,10 +106,7 @@
         content="Photography from NEWITT Media, capturing people, places, landscapes and adventures."
     >
 
-    <meta
-        name="twitter:image"
-        content="https://www.newittmedia.co.uk/newitt-media-logo.png"
-    >
+    <meta name="twitter:image" content="https://www.newittmedia.co.uk/og-image.jpg">
 
     <meta
         name="twitter:image:alt"
@@ -125,40 +123,38 @@
          STRUCTURED DATA
     ====================================================== -->
 
-    <script type="application/ld+json">
+        <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "NEWITT Media Photography",
-        "url": "https://www.newittmedia.co.uk/photography.html",
-        "logo": "https://www.newittmedia.co.uk/newitt-media-logo.png",
-        "description": "Photography from NEWITT Media, covering people, places, landscapes, adventures and visual storytelling.",
-        "parentOrganization": {
-            "@type": "Organization",
-            "name": "NEWITT Media",
-            "url": "https://www.newittmedia.co.uk/"
-        }
+        "@type": "Person",
+        "name": "Ian Newitt",
+        "url": "https://www.newittmedia.co.uk/",
+        "email": "ian.newitt@gmail.com",
+        "image": "https://www.newittmedia.co.uk/og-image.jpg",
+        "description": "Ian Newitt makes aerial films, drone photography and original music as a passion for connecting with new perspectives and new horizons.",
+        "sameAs": [
+            "https://www.tiktok.com/@newittskylinemedia",
+            "https://www.youtube.com/@Newitt-skyline-media",
+            "https://www.tiktok.com/@nw13ttt",
+            "https://www.instagram.com/nw13ttt/",
+            "https://www.youtube.com/@NewittsParanormalAdventures",
+            "https://www.facebook.com/share/1AiSkdbyM4/"
+        ]
     }
     </script>
+
 
 
     <!-- =====================================================
          MASTER STYLESHEET
     ====================================================== -->
 
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
 
+<script src="editorial.js" defer></script>
 
-    <link rel="stylesheet" href="studio.css?v=2">
-    <link rel="stylesheet" href="studio-v523-editorial.css?v=4">
-    <script src="editorial.js" defer></script>
-    <link rel="stylesheet" href="moonlit.css?v=5">
-    <link rel="stylesheet" href="photography.css">
-    <script src="photography.js" defer></script>
-    <link rel="stylesheet" href="studio-pages.css">
+<script src="photography.js" defer></script>
+
+    <link rel="stylesheet" href="bundle-photography.css">
 </head>
 
 
@@ -175,21 +171,22 @@
 <a class="studio-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header editorial-header">
     <div class="container nav">
-        <a class="editorial-brand" href="index.html" aria-label="NEWITT MEDIA home">
-            <span class="brand-mark"><img src="newitt-media-logo.png" srcset="media/header-emblem.webp" alt="" width="64" height="64" fetchpriority="high"></span>
+        <a class="editorial-brand" href="/" aria-label="NEWITT MEDIA home">
+            <span class="brand-mark"><img src="media/brand/newitt-media-logo.webp" alt="" width="64" height="64" fetchpriority="high"></span>
             <span>NEWITT <strong>MEDIA</strong></span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
-        <nav class="nav-links" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="skyline.html">Skyline</a><a href="photography.html" aria-current="page">Photography</a><a href="paranormal.html">Paranormal</a><a href="contact.html">Contact</a></nav>
+        <nav class="nav-links" id="main-menu" aria-label="Main navigation"><a href="/">Home</a><a href="/about">About</a><a href="/skyline">Skyline</a><a href="/photography" aria-current="page">Photography</a><a href="/paranormal">Paranormal</a><a href="/contact">Contact</a></nav>
         <button class="editorial-menu-open" type="button" aria-haspopup="dialog" aria-controls="editorial-menu">Index <span aria-hidden="true">+</span></button>
     </div>
 </header>
 <dialog id="editorial-menu" class="editorial-menu" aria-labelledby="editorial-menu-title">
     <div class="editorial-menu-head">
-        <div class="menu-identity"><span class="brand-mark"><img src="newitt-media-logo.png" srcset="media/header-emblem.webp" alt="" width="64" height="64"></span><p id="editorial-menu-title">NEWITT MEDIA</p></div>
+        <div class="menu-identity"><span class="brand-mark"><img src="media/brand/newitt-media-logo.webp" alt="" width="64" height="64"></span><p id="editorial-menu-title">NEWITT MEDIA</p></div>
         <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
     </div>
-    <nav aria-label="Site index"><a href="index.html"><span aria-hidden="true">01</span> Home</a><a href="skyline.html"><span aria-hidden="true">02</span> Skyline</a><a href="photography.html" aria-current="page"><span aria-hidden="true">03</span> Photography</a><a href="paranormal.html"><span aria-hidden="true">04</span> Paranormal</a><a href="contact.html"><span aria-hidden="true">05</span> Contact</a><a href="privacy.html"><span aria-hidden="true">06</span> Privacy</a></nav>
+    <nav aria-label="Site index"><a href="/"><span aria-hidden="true">01</span> Home</a><a href="/about"><span aria-hidden="true">02</span> About</a><a href="/skyline"><span aria-hidden="true">03</span> Skyline</a><a href="/photography" aria-current="page"><span aria-hidden="true">04</span> Photography</a><a href="/paranormal"><span aria-hidden="true">05</span> Paranormal</a><a href="/contact"><span aria-hidden="true">06</span> Contact</a><a href="/privacy"><span aria-hidden="true">07</span> Privacy</a></nav>
+    <a class="editorial-menu-quote" href="/contact">Get in touch</a>
 </dialog>
 
 
@@ -221,23 +218,21 @@
 
 
         <h1 id="photography-title">
-            <span>Through</span>
-            <em>the Lens.</em>
+            Places,
+            <em>held still.</em>
         </h1>
 
 
         <p class="hero-tagline">
-            PEOPLE. PLACES. LANDSCAPES. ADVENTURES.
+            Through the lens. Places. Landscapes. After the flight.
         </p>
 
 
         <div class="photography-statement">
 
             <p>
-                Photography is the still side of the
-                NEWITT Media story, capturing the people,
-                places, landscapes and experiences that
-                make every adventure worth remembering.
+                Photography is the still side of what I make:
+                a place, a roofline, a street, kept in one frame.
             </p>
 
         </div>
@@ -254,7 +249,7 @@
 
 
             <a
-                href="contact.html"
+                href="/contact"
                 class="photography-contact"
             >
                 Get in Touch
@@ -271,7 +266,7 @@
         <header class="exhibition-intro">
             <div class="eyebrow">Portfolio</div>
             <h2 id="exhibition-title">Gloucester Prison</h2>
-            <p>A study of architecture and place, photographed by NEWITT Skyline Media.</p>
+            <p>Architecture and place, photographed from above.</p>
         </header>
 
         <div class="photography-stage" role="group" aria-label="Gloucester Prison photographs">
@@ -307,27 +302,26 @@
             <p class="photography-swipe-help">Swipe the photograph or choose a frame.</p>
             <div class="photography-thumbnails" role="group" aria-label="Choose a photograph">
                 <button type="button" data-photo="0" aria-label="Gloucester Prison from a second aerial perspective">
-                    <img src="media/photography/gloucester-02-480.webp" alt="" width="480" height="270" loading="lazy">
+                    <img src="media/photography/gloucester-02-480.webp" alt="Gloucester Prison from a second aerial perspective" width="480" height="270" loading="lazy">
                 </button>
                 <button type="button" data-photo="1" aria-label="Gloucester Prison and the surrounding city">
-                    <img src="media/photography/gloucester-01-480.webp" alt="" width="480" height="270" loading="lazy">
+                    <img src="media/photography/gloucester-01-480.webp" alt="Gloucester Prison and the surrounding city" width="480" height="270" loading="lazy">
                 </button>
                 <button type="button" data-photo="2" aria-label="The prison grounds and neighbouring streets">
-                    <img src="media/photography/gloucester-03-480.webp" alt="" width="480" height="270" loading="lazy">
+                    <img src="media/photography/gloucester-03-480.webp" alt="The prison grounds and neighbouring streets" width="480" height="270" loading="lazy">
                 </button>
                 <button type="button" data-photo="3" aria-label="An aerial view across Gloucester">
-                    <img src="media/photography/gloucester-04-480.webp" alt="" width="480" height="270" loading="lazy">
+                    <img src="media/photography/gloucester-04-480.webp" alt="An aerial view across Gloucester" width="480" height="270" loading="lazy">
                 </button>
             </div>
         </div>
         <p class="photography-live" role="status"></p>
 
         <div class="photography-portfolio-heading">
-            <h2>The gallery is growing.</h2>
-            <p>Photography is being developed into a dedicated collection of images from the
-                people, places and adventures behind NEWITT Media.</p>
+            <h2>Gloucester Prison, from above.</h2>
+            <p>A short set of aerial photographs of the former prison and the streets around it.</p>
         </div>
-        <p class="gallery-note">The wider photography portfolio is being developed.</p>
+        <p class="gallery-note">Open a photograph to view it full screen.</p>
     </div>
 </section>
 
@@ -342,15 +336,14 @@
             </div>
 
             <h2>
-                More than a
-                <span>picture.</span>
+                A place,
+                <span>kept still.</span>
             </h2>
 
             <p>
-                Every image is part of a wider story.
-                From people and places to landscapes and
-                adventures, photography gives NEWITT Media
-                another way to capture the moment.
+                Each photograph belongs to a wider flight.
+                Architecture, streets and landscape, seen
+                once from above and kept in a single frame.
             </p>
 
         </div>
@@ -362,12 +355,11 @@
             <article class="photography-focus-card">
 
                 <h3>
-                    People
+                    Architecture
                 </h3>
 
                 <p>
-                    Portraits, moments and genuine experiences
-                    captured naturally.
+                    Rooflines, courtyards and the streets that hold them.
                 </p>
 
             </article>
@@ -380,8 +372,7 @@
                 </h3>
 
                 <p>
-                    Locations, architecture and environments
-                    with their own stories to tell.
+                    Towns, grounds and the land around them.
                 </p>
 
             </article>
@@ -390,12 +381,11 @@
             <article class="photography-focus-card">
 
                 <h3>
-                    Landscapes &amp; Adventures
+                    Landscape
                 </h3>
 
                 <p>
-                    Landscapes, journeys and experiences
-                    captured as part of the NEWITT story.
+                    Fields, rivers and the wider country beyond the town.
                 </p>
 
             </article>
@@ -438,7 +428,7 @@
             <div class="hero-actions">
 
                 <a
-                    href="skyline.html"
+                    href="/skyline"
                     class="button primary"
                 >
                     Skyline
@@ -446,7 +436,7 @@
 
 
                 <a
-                    href="paranormal.html"
+                    href="/paranormal"
                     class="button secondary"
                 >
                     Paranormal
@@ -454,7 +444,7 @@
 
 
                 <a
-                    href="contact.html"
+                    href="/contact"
                     class="button secondary"
                 >
                     Contact
@@ -494,13 +484,13 @@
     <div class="container">
         <div class="editorial-footer-grid">
             <div>
-                <a class="editorial-brand" href="index.html"><img src="newitt-media-logo.png" srcset="media/header-emblem.webp" loading="lazy" decoding="async" alt="" width="52" height="52"><span>NEWITT <strong>MEDIA</strong></span></a>
+                <a class="editorial-brand" href="/"><img src="media/brand/newitt-media-logo.webp" loading="lazy" decoding="async" alt="" width="52" height="52"><span>NEWITT <strong>MEDIA</strong></span></a>
                 <p>From above. After dark. And everything in between.</p>
             </div>
-            <nav class="studio-footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="skyline.html">Skyline</a><a href="photography.html" aria-current="page">Photography</a><a href="paranormal.html">Paranormal</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+            <nav class="studio-footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/about">About</a><a href="/skyline">Skyline</a><a href="/photography" aria-current="page">Photography</a><a href="/paranormal">Paranormal</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
             <div class="editorial-footer-contact">
-                <a href="mailto:newittmedia@gmail.com">newittmedia@gmail.com</a>
-                <a href="index.html#social">Social channels</a>
+                <a href="mailto:ian.newitt@gmail.com">ian.newitt@gmail.com</a>
+                <a href="/#social">Social channels</a>
                 <a href="https://newittmedia.co.uk/">newittmedia.co.uk</a>
             </div>
         </div>
@@ -530,7 +520,7 @@
             <span class="photography-count" data-photo-count aria-hidden="true"></span>
             <button type="button" data-photo-step="1">Next <span aria-hidden="true">→</span></button>
         </div>
-        <a class="photography-original" target="_blank" rel="noopener">Open full-resolution original <span aria-hidden="true">↗</span></a>
+        <a class="photography-original" href="media/skyline/Gloucester-prison-aerial-02.JPG" target="_blank" rel="noopener">Open full-resolution original <span aria-hidden="true">↗</span></a>
     </div>
 </dialog>
 
@@ -545,6 +535,7 @@
 ></script>
 
 
+<script src="motion.js" defer></script>
 </body>
 
 </html>
