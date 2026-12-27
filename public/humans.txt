@@ -2,7 +2,7 @@ TEAM
 NEWITT Media
 
 SITE
-https://newitt-website.ian-newitt.workers.dev/
+https://www.newittmedia.co.uk/
 
 BRAND
 NEWITT Media
@@ -11,7 +11,7 @@ NEWITT's Paranormal Adventures
 NEWITT Media Photography
 
 DESCRIPTION
-From above. After dark. And everything in between.
+New perspectives. New horizons.
 
 TECHNOLOGY
 HTML5

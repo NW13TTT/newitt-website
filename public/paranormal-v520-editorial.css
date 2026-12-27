@@ -56,7 +56,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
 .world-index { align-self: start; font: 750 clamp(1.1rem, 3vw, 2rem) monospace; }
 .world-arrow { font-size: 1.35rem; }
 .world-skyline { background: var(--midnight); }
-.world-skyline::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#101820f2 4%,#10182030 95%),url("media/skyline/Gloucester-prison-aerial-03.webp") center/cover; }
+.world-skyline::before { content: none; }
 .world-photography { background: #e5d8c8; color: var(--ink); }
 .world-paranormal { background: #263746; }
 .world-panel::after { content: ""; position: absolute; inset: 11px; border: 1px solid currentColor; opacity: 0; pointer-events: none; }

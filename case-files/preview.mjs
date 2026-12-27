@@ -1,5 +1,5 @@
 import { cases, publicCases } from './cases.mjs';
-import { archive, casePage } from './render.mjs';
+import { archive, casePage, missingPage } from './render.mjs';
 import css from './public/case-files.css';
 import js from './public/case-files.js';
 
@@ -28,7 +28,7 @@ export default {
     if (path === root + '/case-files.js') return response(js, 'text/javascript');
     if (path.startsWith(root + '/')) {
       const record = records.find(record => path === root + '/' + record.id);
-      return record ? response(casePage(record), 'text/html') : response('Case file not found', 'text/plain', 404);
+      return record ? response(casePage(record), 'text/html') : response(missingPage(), 'text/html', 404);
     }
 
     const target = new URL(live);
