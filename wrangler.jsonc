@@ -1,7 +1,32 @@
 {
   "name": "newitt-website",
+  "main": "worker/index.mjs",
   "compatibility_date": "2026-08-23",
+  "observability": {
+    "enabled": true
+  },
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "newitt-website-contact",
+      "database_id": "857b5701-42cc-49f9-a717-d832c99b4ffb",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "ian.newitt@gmail.com"
+    }
+  ],
+  "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAHEqMjtH61MzjbUC",
+    "CONTACT_TO": "ian.newitt@gmail.com",
+    "CONTACT_FROM": "hello@newittmedia.co.uk"
   }
 }
